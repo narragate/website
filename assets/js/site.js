@@ -34,7 +34,7 @@
     var saved = JSON.parse(store.get('ng-player') || 'null');
     if (saved && TRACKS.some(function (t) { return t.id === saved.cur; })) {
       state.cur = saved.cur;
-      state.paused = !!saved.paused;
+      state.paused = true; // nothing plays on a new page until the visitor presses Play
       state.t = saved.t || 0;
     }
   } catch (e) { /* ignore a bad saved value */ }
@@ -161,6 +161,24 @@
     play();
   }
 
+  // The player bar's own buttons. They act on the audio, not only on the display.
+  function toggleNow() {
+    if (!audio.paused) {
+      audio.pause();
+      set({ paused: true });
+      return;
+    }
+    load(now());
+    set({ paused: false });
+    play();
+  }
+
+  function stop() {
+    audio.pause();
+    seekTo = 0;
+    set({ cur: null, paused: false, t: 0 });
+  }
+
   function byId(id) {
     for (var i = 0; i < TRACKS.length; i++) { if (TRACKS[i].id === id) { return TRACKS[i]; } }
     return null;
@@ -199,10 +217,10 @@
   var actions = {
     openMenu: openMenu,
     closeMenu: closeMenu,
-    toggleNow: function () { set({ paused: !state.paused }); },
+    toggleNow: toggleNow,
     prev: function () { step(-1); },
     next: function () { step(1); },
-    stop: function () { set({ cur: null, paused: false, t: 0 }); }
+    stop: stop
   };
 
   document.addEventListener('click', function (e) {
