@@ -17,9 +17,10 @@
   };
 
   var state = { sending: false, sent: false, failed: false, errs: {} };
-  // Counts pages, so an answer that arrives after the visitor has moved on is
-  // not shown on the next page's form.
-  var visit = 0;
+  var visit = 0; // counts pages, so a check begun on one is not shown on the next
+  // A message can still be on its way when the visitor looks at another page, so
+  // how it is going is kept for each form: 'sending' or 'failed'.
+  var post = {};
 
   function paint() {
     view.show({
@@ -117,7 +118,7 @@
     state.failed = false;
     state.errs = {};
     paint();
-    var sentFrom = visit;
+    post[payload.form] = 'sending';
 
     // Give up after 30 seconds rather than leave the button on "Sending…".
     var stopper = window.AbortController ? new window.AbortController() : null;
@@ -130,23 +131,24 @@
       signal: stopper ? stopper.signal : undefined
     }).then(function (res) {
       return res.json().then(function (out) { return !!out && out.ok === true && res.ok; }, function () { return res.ok; });
-    }).then(function (ok) {
+    }).then(answer, function () { answer(false); });
+
+    function answer(ok) {
       window.clearTimeout(timer);
       if (ok) { drafts[payload.form] = null; }
-      // They have moved on. Only news of the same form belongs on this page.
-      if (sentFrom !== visit && !(ok && document.querySelector('[data-form="' + payload.form + '"]'))) { return; }
-      if (ok) {
-        state.sending = false;
-        state.sent = true;
-        paint();
-        focusSent();
-      } else {
-        fail(form);
+      var shown = document.querySelector('[data-form="' + payload.form + '"]');
+      if (!shown) {
+        // They are on another page. Say so when they come back, if it failed.
+        post[payload.form] = ok ? null : 'failed';
+        return;
       }
-    }).catch(function () {
-      window.clearTimeout(timer);
-      if (sentFrom === visit) { fail(form); }
-    });
+      post[payload.form] = null;
+      if (!ok) { fail(shown); return; }
+      state.sending = false;
+      state.sent = true;
+      paint();
+      focusSent();
+    }
   }
 
   function fail(form) {
@@ -237,7 +239,9 @@
   ng.pages.onArrive(function (swapped) {
     visit++;
     // ?form=sent and ?form=failure show states that need a live server.
-    state = { sending: false, sent: view.param('form') === 'sent', failed: view.param('form') === 'failure', errs: {} };
+    var form = document.querySelector('[data-form]');
+    var going = form && post[form.getAttribute('data-form')];
+    state = { sending: going === 'sending', sent: view.param('form') === 'sent', failed: view.param('form') === 'failure' || going === 'failed', errs: {} };
     if (swapped) { giveBack(); }
     var about = view.param('about');
     var message = document.getElementById('message');

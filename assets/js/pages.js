@@ -81,7 +81,7 @@
     describe(next);
     PARTS.forEach(function (part) { piece(document, part).replaceWith(document.importNode(piece(next, part), true)); });
     run('arrive', next);
-    scroll(spots[here] || 0, push);
+    scroll(push ? 0 : place(), push);
     // Tell a screen reader where it is now, as a page load would.
     var head = document.querySelector('main h1') || document.getElementById('main');
     head.setAttribute('tabindex', '-1');
@@ -104,12 +104,13 @@
   // ---------------------------------------------------------------- scrolling
   // Once a page has been swapped, the browser's own memory of how far down each
   // page was no longer fits, so this script keeps it: each step of the history
-  // gets a name, and `spots` holds how far down the visitor was at each. The
-  // browser gets the job back when the page is really unloaded.
+  // gets a name, and `spots` holds how far down the visitor was at each. A step
+  // left by a link also carries its place itself, which outlives a real load.
+  // The browser gets the job back when the page is really unloaded.
   var took = false;
   var spots = {};
   var names = 0;
-  var here = null; // the step whose page is on screen
+  var here = window.history.state && window.history.state.step; // the step whose page is on screen
   function newName() { names += 1; return Date.now().toString(36) + '-' + names; }
   function name() {
     var step = window.history.state && window.history.state.step;
@@ -122,15 +123,18 @@
   function remember() {
     here = here || name();
     spots[here] = window.scrollY;
+    // Not while Back is on its way: the address is already another step's.
+    if (address() === shown) { window.history.replaceState({ step: here, y: window.scrollY }, ''); }
   }
+  function place() { return spots[here] !== undefined ? spots[here] : ((window.history.state && window.history.state.y) || 0); }
 
   function restoration(how) { if ('scrollRestoration' in window.history) { window.history.scrollRestoration = how; } }
   function takeOverScrolling() { took = true; restoration('manual'); }
   window.addEventListener('pagehide', function () {
-    if (took) { remember(); restoration('auto'); }
+    if (took) { spots[here] = window.scrollY; restoration('auto'); }
   });
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted && took) { restoration('manual'); scroll(spots[here] || 0); }
+    if (e.persisted && took) { restoration('manual'); scroll(place()); }
   });
 
   // Go to the part the address names, or `y` down the page. At once: the
@@ -144,7 +148,10 @@
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
     var a = e.target.closest('a[href]');
     if (!a || a.target || a.hasAttribute('download')) { return; }
-    var url = new URL(a.href, window.location.href);
+    // While Back is on its way the address is already the other page's, so read a
+    // jump link against the page that is showing.
+    var href = a.getAttribute('href');
+    var url = new URL(href.charAt(0) === '#' ? shown + href : a.href, window.location.href);
     if (url.origin !== window.location.origin || !/(\/|\.html)$/.test(url.pathname)) { return; }
     if (url.pathname + url.search !== shown) {
       if (!staying()) { return; }
@@ -156,6 +163,12 @@
     // the song, so go to the top instead. Either way, drop any page on its way.
     trip++;
     busy(false);
+    if (address() !== shown) {
+      // Back was on its way. Put this page's own address back.
+      e.preventDefault();
+      if (staying()) { go(url, true); } else { window.location.assign(url.href); }
+      return;
+    }
     if (url.hash) { remember(); return; }
     if (staying()) { e.preventDefault(); scroll(0); }
   });
@@ -169,7 +182,7 @@
     trip++;
     busy(false);
     here = name();
-    if (took) { scroll(spots[here] || 0); }
+    if (took) { scroll(place()); }
   });
 
   ng.pages = {

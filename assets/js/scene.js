@@ -214,7 +214,7 @@
     if (!able || !player.song()) { return; }
     build();
     if (scene.open) { return; }
-    scene.classList.remove('leaving');
+    tidy(); // if it has only just closed
     pageTitle = document.title;
     linked = !e;
     scene.showModal();
@@ -254,7 +254,12 @@
     light();
   }
 
-  view.on('openScene', function (el, e) { open(e); });
+  view.on('openScene', function (el, e) {
+    // The song's title in the bar opens the scene too, but cannot hold the focus.
+    // Give it to the button beside it, where it returns when the scene closes.
+    if (el.tagName !== 'BUTTON') { document.querySelector('.mini button[data-act="openScene"]').focus({ preventScroll: true }); }
+    open(e);
+  });
   view.on('closeScene', close);
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-scene]');
