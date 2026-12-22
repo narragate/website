@@ -25,10 +25,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/narragate.css">
+<link rel="preload" href="assets/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261221">
+<link rel="stylesheet" href="assets/css/narragate.css?v=20261221">
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('ng-lights')!=='1'){d.classList.add('first');sessionStorage.setItem('ng-lights','1');}}catch(e){d.classList.add('first');}})();</script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261221" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -37,7 +39,7 @@
 <div class="wrap hdr-in">
 <a class="logo" href="index.html" aria-label="Narragate Entertainment, home"><img class="mk" src="assets/img/logo-mark-dark.png" alt=""><img class="wd" src="assets/img/logo-word-dark.png" alt=""></a>
 <nav class="nav-l" aria-label="Primary">
-<a class="nav-a" href="films.html" aria-current="page">Films</a>
+<a class="nav-a" href="films.html" aria-current="true">Films</a>
 <a class="nav-a" href="music.html">Music</a>
 <a class="nav-a" href="journal.html">Journal</a>
 <a class="nav-a" href="about.html">About</a>
@@ -54,7 +56,7 @@
 </div>
 <nav class="stk" aria-label="Menu">
 <a class="h3" href="index.html">Home</a>
-<a class="h3" href="films.html" aria-current="page">Films</a>
+<a class="h3" href="films.html" aria-current="true">Films</a>
 <a class="h3" href="music.html">Music</a>
 <a class="h3" href="journal.html">Journal</a>
 <a class="h3" href="about.html">About</a>
@@ -71,8 +73,8 @@
 <div class="stk" style="align-items: flex-start">
 <span class="meta mut">Contemporary mystery</span>
 <h1 class="display" style="margin-top: 16px">Aileen</h1>
-<p class="lead measure" style="margin-top: 24px">A famous music producer dies, and his former assistant is left to sort out the rights to his biggest discovery: a singer the world has heard and never once seen.</p>
-<p class="body measure" style="margin-top: 16px">The paperwork raises a harder question. Was the voice stolen, built, or never a person at all?</p>
+<p class="lead measure" style="margin-top: 24px">A producer dies. His assistant must uncover the secret of a singer no one has ever seen.</p>
+<p class="body measure" style="margin-top: 16px">She was his biggest discovery, and sorting out the rights raises a harder question. Was the voice stolen, built, or never a person at all?</p>
 <a class="btn btn-ghost" href="#songs" style="margin-top: 32px">Hear the songs</a>
 <div class="billing mut stk" style="gap: 4px; margin-top: 48px"><span>A Narragate Entertainment production</span><span>Original songs by Howard Donnell</span></div>
 </div>
@@ -88,9 +90,9 @@
 <p class="body measure">Who wrote them, and who is singing? Each one is a piece of evidence.</p>
 </div>
 <div class="stk" style="gap: 16px">
-<ol class="trks">
+<ol class="trks" role="list">
 <li>
-<button class="trk" type="button" aria-label="Play Head in the Clouds" aria-pressed="false" data-track="a1" data-title="Head in the Clouds">
+<button class="trk" type="button" aria-label="Play Head in the Clouds" data-track="a1" data-title="Head in the Clouds">
 <span class="trk-n">
 <span data-off><span>1</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -103,7 +105,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Where Mermaids Sing" aria-pressed="false" data-track="a2" data-title="Where Mermaids Sing">
+<button class="trk" type="button" aria-label="Play Where Mermaids Sing" data-track="a2" data-title="Where Mermaids Sing">
 <span class="trk-n">
 <span data-off><span>2</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -116,7 +118,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Marked by Love and Shadow" aria-pressed="false" data-track="a3" data-title="Marked by Love and Shadow">
+<button class="trk" type="button" aria-label="Play Marked by Love and Shadow" data-track="a3" data-title="Marked by Love and Shadow">
 <span class="trk-n">
 <span data-off><span>3</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -129,7 +131,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Loveless Fool" aria-pressed="false" data-track="a4" data-title="Loveless Fool">
+<button class="trk" type="button" aria-label="Play Loveless Fool" data-track="a4" data-title="Loveless Fool">
 <span class="trk-n">
 <span data-off><span>4</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -143,7 +145,6 @@
 </li>
 
 </ol>
-<p class="meta mut">These demos use AI-assisted vocals and instruments. The film and album will be recorded with human artists.</p>
 </div>
 </div>
 </div>
@@ -151,16 +152,16 @@
 
 <section class="house grain closing">
 <div class="wrap sec stk" style="gap: 48px">
-<h2 class="h2">Next film</h2>
-<a class="lobby row" href="nobody-owes-anybody.html">
+<h2 class="h2">First on the slate</h2>
+<div class="lobby row">
 <div class="poster" aria-hidden="true"><img src="assets/img/poster-nobody-owes-anybody.jpg" alt="" loading="lazy" decoding="async"></div>
 <div class="lab">
-<div class="lab-top"><span class="meta mut">Character-driven drama</span><span class="chip">First film</span></div>
+<div class="lab-top"><span class="meta mut">Character-driven drama</span></div>
 <h3 class="h2 it">Nobody Owes Anybody</h3>
-<p class="body measure">A disgraced professor sets out to evict a struggling café owner. Then an accident leaves him depending on her.</p>
-<span class="lk ui" style="margin-top: 8px">View film</span>
+<p class="body measure">A disgraced professor plans to evict a struggling café owner. Then an accident forces a bargain: care in exchange for rent.</p>
+<a class="lk ui lobby-a" href="nobody-owes-anybody.html" style="margin-top: 8px">View film<span class="vh">: Nobody Owes Anybody</span></a>
 </div>
-</a>
+</div>
 </div>
 </section>
 </main>
@@ -202,11 +203,11 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
+<div class="stk" role="status" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s" style="padding-left: 12px" data-bind="nowNote"></span></span>
 </div>
-<span class="meta time" aria-label="Time elapsed" data-bind="nowTime"></span>
+<span class="meta time"><span class="vh">Time elapsed </span><span data-bind="nowTime"></span></span>
 <button class="pb bare" type="button" aria-label="Close player" data-act="stop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>

@@ -12,23 +12,25 @@
 <meta property="og:title" content="The Narragate Journal">
 <meta property="og:description" content="A running account of building an independent film company.">
 <meta property="og:url" content="https://narragate.com/journal.html">
-<meta property="og:image" content="https://narragate.com/assets/img/social-narragate.jpg">
+<meta property="og:image" content="https://narragate.com/assets/img/social-narragate-navy.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Narragate Entertainment: stories with soul, cinema with purpose">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Narragate Journal">
 <meta name="twitter:description" content="A running account of building an independent film company.">
-<meta name="twitter:image" content="https://narragate.com/assets/img/social-narragate.jpg">
+<meta name="twitter:image" content="https://narragate.com/assets/img/social-narragate-navy.jpg">
 <meta name="theme-color" content="#0C1A2B">
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/narragate.css">
+<link rel="preload" href="assets/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261221">
+<link rel="stylesheet" href="assets/css/narragate.css?v=20261221">
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('ng-lights')!=='1'){d.classList.add('first');sessionStorage.setItem('ng-lights','1');}}catch(e){d.classList.add('first');}})();</script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261221" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -69,17 +71,17 @@
 <div class="two-r">
 <div class="stk stick" style="gap: 24px">
 <h1 class="h1">The Narragate Journal</h1>
-<p class="lead">A running account of building an independent film company: the screenplay, the songs, the legal work and the money, written as it happens.</p>
+<p class="lead">A running account of building an independent film company: the screenplays, the songs, the legal work and the money, written as it happens.</p>
 </div>
 <div class="stk" style="gap: 48px">
 <article class="rule stk" style="gap: 8px; padding-top: 24px">
 <div class="meta mut" style="display: flex; flex-wrap: wrap; gap: 0 16px"><span>Entry 002</span><span>July 11, 2026</span></div>
-<h3 class="h3">Digging a little deeper</h3>
-<p class="body">Why “Covered Bridge” gave way to “We Had a Good Run”. The first song described Pennsylvania; the scene needed to say what Annie had been through.</p>
+<h2 class="h3">Digging a little deeper</h2>
+<p class="body">Why “Covered Bridge” gave way to “We Had a Good Run” in <em>Duet</em>. The first song described Pennsylvania; the scene needed to say what Annie had been through.</p>
 </article>
 <article class="rule stk" style="gap: 8px; padding-top: 24px">
 <div class="meta mut" style="display: flex; flex-wrap: wrap; gap: 0 16px"><span>Entry 001</span><span>July 10, 2026</span></div>
-<h3 class="h3">One encouraging development this week</h3>
+<h2 class="h3">One encouraging development this week</h2>
 <p class="body">A meeting with Penn State’s legal clinic about contract review and the securities side of raising money, and a first note on replacing one song in <em>Duet</em>.</p>
 </article>
 <div class="rule"></div>
@@ -126,11 +128,11 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
+<div class="stk" role="status" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s" style="padding-left: 12px" data-bind="nowNote"></span></span>
 </div>
-<span class="meta time" aria-label="Time elapsed" data-bind="nowTime"></span>
+<span class="meta time"><span class="vh">Time elapsed </span><span data-bind="nowTime"></span></span>
 <button class="pb bare" type="button" aria-label="Close player" data-act="stop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>

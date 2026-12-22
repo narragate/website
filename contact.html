@@ -12,24 +12,26 @@
 <meta property="og:title" content="Contact | Narragate Entertainment">
 <meta property="og:description" content="Write or call Narragate Entertainment.">
 <meta property="og:url" content="https://narragate.com/contact.html">
-<meta property="og:image" content="https://narragate.com/assets/img/social-narragate.jpg">
+<meta property="og:image" content="https://narragate.com/assets/img/social-narragate-navy.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Narragate Entertainment: stories with soul, cinema with purpose">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact | Narragate Entertainment">
 <meta name="twitter:description" content="Write or call Narragate Entertainment.">
-<meta name="twitter:image" content="https://narragate.com/assets/img/social-narragate.jpg">
+<meta name="twitter:image" content="https://narragate.com/assets/img/social-narragate-navy.jpg">
 <meta name="theme-color" content="#0C1A2B">
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/narragate.css">
+<link rel="preload" href="assets/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261221">
+<link rel="stylesheet" href="assets/css/narragate.css?v=20261221">
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('ng-lights')!=='1'){d.classList.add('first');sessionStorage.setItem('ng-lights','1');}}catch(e){d.classList.add('first');}})();</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261221" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -68,7 +70,7 @@
 <section class="screen">
 <div class="wrap toppad stk" style="gap: 24px">
 <h1 class="h1">Contact</h1>
-<p class="lead measure">Investors, production partners and collaborators are welcome to write or call.</p>
+<p class="lead measure">Investors, production partners and collaborators are welcome to write or call. So is anyone who would like to come to the public table read of <span class="nb"><em>Nobody Owes Anybody</em>.</span></p>
 </div>
 <div class="wrap sec pt0">
 <div class="two">
@@ -79,22 +81,24 @@
 <div class="frow">
 <div class="fld">
 <label class="ui" for="fullname">Name</label>
-<input class="inp" id="fullname" name="fullname" type="text" autocomplete="name" aria-invalid="false" data-invalid="name" aria-describedby="err-fullname" data-blur="name">
+<input class="inp" id="fullname" name="fullname" type="text" autocomplete="name" required aria-invalid="false" data-invalid="name" data-blur="name">
 <div data-if="errName" hidden><div class="err" id="err-fullname"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.4v.2"></path></svg><span>Enter your name.</span></div></div>
 </div>
 <div class="fld">
 <label class="ui" for="email">Email</label>
-<input class="inp" id="email" name="email" type="text" inputmode="email" autocomplete="email" aria-invalid="false" data-invalid="email" aria-describedby="err-email" data-blur="email">
+<input class="inp" id="email" name="email" type="text" inputmode="email" autocomplete="email" required aria-invalid="false" data-invalid="email" data-blur="email">
 <div data-if="errEmail" hidden><div class="err" id="err-email"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.4v.2"></path></svg><span>Enter an email address we can reply to, like name@example.com.</span></div></div>
 </div>
 </div>
 <div class="fld">
-<label class="ui" for="message">Message</label>
+<label class="ui" for="message">Message <span class="meta mut">optional</span></label>
 <textarea class="inp" id="message" name="message" rows="4"></textarea>
 </div>
 <div data-if="failed" hidden><div class="err" role="alert"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.4v.2"></path></svg><span>The message didn’t send. Try again, or email howard.donnell@narragate.com.</span></div></div>
 <div class="hp" aria-hidden="true"><label for="website-contact">Leave this empty</label><input id="website-contact" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="meta mut">By sending this you agree to be contacted about your message. See the <a class="lk" href="privacy.html">privacy notice</a>.</p>
 <div data-challenge class="cf-turnstile" data-sitekey="0x4AAAAAAFgMg8dvy9zgc3sj" data-theme="light"></div>
+<script>(function(){var el=document.querySelector('.cf-turnstile');if(el.clientWidth<300){el.setAttribute('data-size','compact');}})();</script>
 <button class="btn btn-ink block" type="submit" data-label="Send message">Send message</button>
 </form>
 </div>
@@ -153,11 +157,11 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
+<div class="stk" role="status" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s" style="padding-left: 12px" data-bind="nowNote"></span></span>
 </div>
-<span class="meta time" aria-label="Time elapsed" data-bind="nowTime"></span>
+<span class="meta time"><span class="vh">Time elapsed </span><span data-bind="nowTime"></span></span>
 <button class="pb bare" type="button" aria-label="Close player" data-act="stop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>

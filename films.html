@@ -12,23 +12,25 @@
 <meta property="og:title" content="Films | Narragate Entertainment">
 <meta property="og:description" content="Three stories, each built around a voice: Nobody Owes Anybody, Duet and Aileen.">
 <meta property="og:url" content="https://narragate.com/films.html">
-<meta property="og:image" content="https://narragate.com/assets/img/social-narragate.jpg">
+<meta property="og:image" content="https://narragate.com/assets/img/social-narragate-navy.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Narragate Entertainment: stories with soul, cinema with purpose">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Films | Narragate Entertainment">
 <meta name="twitter:description" content="Three stories, each built around a voice: Nobody Owes Anybody, Duet and Aileen.">
-<meta name="twitter:image" content="https://narragate.com/assets/img/social-narragate.jpg">
+<meta name="twitter:image" content="https://narragate.com/assets/img/social-narragate-navy.jpg">
 <meta name="theme-color" content="#0C1A2B">
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/narragate.css">
+<link rel="preload" href="assets/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261221">
+<link rel="stylesheet" href="assets/css/narragate.css?v=20261221">
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('ng-lights')!=='1'){d.classList.add('first');sessionStorage.setItem('ng-lights','1');}}catch(e){d.classList.add('first');}})();</script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261221" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -70,35 +72,35 @@
 <p class="lead measure">Three stories, each built around a voice. All carry original songs by Howard Donnell.</p>
 </div>
 <div class="wrap sec pt0 stk" style="gap: 64px">
-<a class="lobby row" href="nobody-owes-anybody.html">
-<div class="poster" aria-hidden="true"><img src="assets/img/poster-nobody-owes-anybody.jpg" alt="" loading="lazy" decoding="async"></div>
+<div class="lobby row">
+<div class="poster" aria-hidden="true"><img src="assets/img/poster-nobody-owes-anybody.jpg" alt="" fetchpriority="high" decoding="async"></div>
 <div class="lab">
 <div class="lab-top"><span class="meta mut">Character-driven drama</span><span class="chip">First film</span></div>
 <h2 class="h2 it">Nobody Owes Anybody</h2>
-<p class="body measure">A disgraced professor sets out to evict a struggling café owner. Then an accident leaves him depending on her.</p>
-<span class="lk ui" style="margin-top: 8px">View film</span>
+<p class="body measure">A disgraced professor plans to evict a struggling café owner. Then an accident forces a bargain: care in exchange for rent.</p>
+<a class="lk ui lobby-a" href="nobody-owes-anybody.html" style="margin-top: 8px">View film<span class="vh">: Nobody Owes Anybody</span></a>
 </div>
-</a>
+</div>
 <div class="rule"></div>
-<a class="lobby row" href="duet.html">
+<div class="lobby row">
 <div class="poster" aria-hidden="true"><img src="assets/img/poster-duet.jpg" alt="" loading="lazy" decoding="async"></div>
 <div class="lab">
 <div class="lab-top"><span class="meta mut">Music drama</span></div>
 <h2 class="h2 it">Duet</h2>
 <p class="body measure">A worn-out musician and a wary church singer write one song together. Neither comes out of it the same.</p>
-<span class="lk ui" style="margin-top: 8px">View film</span>
+<a class="lk ui lobby-a" href="duet.html" style="margin-top: 8px">View film<span class="vh">: Duet</span></a>
 </div>
-</a>
+</div>
 <div class="rule"></div>
-<a class="lobby row" href="aileen.html">
+<div class="lobby row">
 <div class="poster" aria-hidden="true"><img src="assets/img/poster-aileen.jpg" alt="" loading="lazy" decoding="async"></div>
 <div class="lab">
 <div class="lab-top"><span class="meta mut">Contemporary mystery</span></div>
 <h2 class="h2 it">Aileen</h2>
 <p class="body measure">A producer dies. His assistant must uncover the secret of a singer no one has ever seen.</p>
-<span class="lk ui" style="margin-top: 8px">View film</span>
+<a class="lk ui lobby-a" href="aileen.html" style="margin-top: 8px">View film<span class="vh">: Aileen</span></a>
 </div>
-</a>
+</div>
 </div>
 </section>
 </main>
@@ -140,11 +142,11 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
+<div class="stk" role="status" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s" style="padding-left: 12px" data-bind="nowNote"></span></span>
 </div>
-<span class="meta time" aria-label="Time elapsed" data-bind="nowTime"></span>
+<span class="meta time"><span class="vh">Time elapsed </span><span data-bind="nowTime"></span></span>
 <button class="pb bare" type="button" aria-label="Close player" data-act="stop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>

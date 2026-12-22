@@ -25,10 +25,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/narragate.css">
+<link rel="preload" href="assets/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261221">
+<link rel="stylesheet" href="assets/css/narragate.css?v=20261221">
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('ng-lights')!=='1'){d.classList.add('first');sessionStorage.setItem('ng-lights','1');}}catch(e){d.classList.add('first');}})();</script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261221" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -37,7 +39,7 @@
 <div class="wrap hdr-in">
 <a class="logo" href="index.html" aria-label="Narragate Entertainment, home"><img class="mk" src="assets/img/logo-mark-dark.png" alt=""><img class="wd" src="assets/img/logo-word-dark.png" alt=""></a>
 <nav class="nav-l" aria-label="Primary">
-<a class="nav-a" href="films.html" aria-current="page">Films</a>
+<a class="nav-a" href="films.html" aria-current="true">Films</a>
 <a class="nav-a" href="music.html">Music</a>
 <a class="nav-a" href="journal.html">Journal</a>
 <a class="nav-a" href="about.html">About</a>
@@ -54,7 +56,7 @@
 </div>
 <nav class="stk" aria-label="Menu">
 <a class="h3" href="index.html">Home</a>
-<a class="h3" href="films.html" aria-current="page">Films</a>
+<a class="h3" href="films.html" aria-current="true">Films</a>
 <a class="h3" href="music.html">Music</a>
 <a class="h3" href="journal.html">Journal</a>
 <a class="h3" href="about.html">About</a>
@@ -71,11 +73,11 @@
 <div class="frame only-s">
 <img src="assets/img/still-duet-teaser.jpg" alt="" loading="lazy" decoding="async">
 <div data-if="teaserIdle">
-<a class="still" href="https://www.youtube.com/watch?v=na07O7nIwEA" target="_blank" rel="noopener" aria-label="Play the Duet teaser. Opens on YouTube."><span class="playbtn"><span class="playc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span><span class="stk" style="gap: 4px"><span class="ui">Play the teaser</span><span class="meta mut">Opens on YouTube</span></span></span></a>
+<a class="still cap" href="https://www.youtube.com/watch?v=na07O7nIwEA" target="_blank" rel="noopener"><span class="playbtn"><span class="playc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span><span class="stk" style="gap: 4px"><span class="ui">Play the teaser<span class="vh"> for Duet.</span></span> <span class="meta mut">Opens on YouTube<span class="vh"> in a new tab.</span></span></span></span></a>
 </div>
 <div data-if="teaserEnded" hidden>
 <div class="endcard">
-<a class="btn btn-gold" href="investors.html">For investors</a>
+<a class="btn btn-gold" href="investors.html?about=duet">For investors</a>
 <a class="btn btn-ghost" href="#songs">Hear the songs</a>
 <a class="lk lk-b ui" href="https://www.youtube.com/watch?v=na07O7nIwEA" target="_blank" rel="noopener">Play again</a>
 </div>
@@ -89,7 +91,7 @@
 <h1 class="display" style="margin-top: 16px">Duet</h1>
 <p class="lead measure" style="margin-top: 24px">A worn-out musician and a wary church singer write one song together. Neither comes out of it the same.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px">
-<a class="btn btn-gold not-m" href="investors.html">For investors</a>
+<a class="btn btn-gold not-m" href="investors.html?about=duet">For investors</a>
 <a class="lk lk-b ui" href="#songs">Hear the songs</a>
 </div>
 <div class="billing mut stk" style="gap: 4px; margin-top: 48px"><span>A Narragate Entertainment production</span><span>Written and directed by Howard Donnell</span><span>Original songs by Howard Donnell</span></div>
@@ -107,7 +109,7 @@
 <a class="nav-a" href="#story">Story</a>
 <a class="nav-a" href="#status">Status</a>
 </nav>
-<a class="btn btn-ghost sm" href="investors.html">For investors</a>
+<a class="btn btn-ghost sm" href="investors.html?about=duet">For investors</a>
 </div>
 </div>
 
@@ -116,11 +118,11 @@
 <div class="frame">
 <img src="assets/img/still-duet-teaser.jpg" alt="" loading="lazy" decoding="async">
 <div data-if="teaserIdle">
-<a class="still" href="https://www.youtube.com/watch?v=na07O7nIwEA" target="_blank" rel="noopener" aria-label="Play the Duet teaser. Opens on YouTube."><span class="playbtn"><span class="playc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span><span class="stk" style="gap: 4px"><span class="ui">Play the teaser</span><span class="meta mut">Opens on YouTube</span></span></span></a>
+<a class="still cap" href="https://www.youtube.com/watch?v=na07O7nIwEA" target="_blank" rel="noopener"><span class="playbtn"><span class="playc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span><span class="stk" style="gap: 4px"><span class="ui">Play the teaser<span class="vh"> for Duet.</span></span> <span class="meta mut">Opens on YouTube<span class="vh"> in a new tab.</span></span></span></span></a>
 </div>
 <div data-if="teaserEnded" hidden>
 <div class="endcard">
-<a class="btn btn-gold" href="investors.html">For investors</a>
+<a class="btn btn-gold" href="investors.html?about=duet">For investors</a>
 <a class="btn btn-ghost" href="#songs">Hear the songs</a>
 <a class="lk lk-b ui" href="https://www.youtube.com/watch?v=na07O7nIwEA" target="_blank" rel="noopener">Play again</a>
 </div>
@@ -137,9 +139,9 @@
 <p class="body measure">A companion album performed by the cast is planned to release alongside the film.</p>
 </div>
 <div class="stk" style="gap: 16px">
-<ol class="trks">
+<ol class="trks" role="list">
 <li>
-<button class="trk" type="button" aria-label="Play Gritty Life" aria-pressed="false" data-track="d1" data-title="Gritty Life">
+<button class="trk" type="button" aria-label="Play Gritty Life" data-track="d1" data-title="Gritty Life">
 <span class="trk-n">
 <span data-off><span>1</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -152,7 +154,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Words" aria-pressed="false" data-track="d2" data-title="Words">
+<button class="trk" type="button" aria-label="Play Words" data-track="d2" data-title="Words">
 <span class="trk-n">
 <span data-off><span>2</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -165,7 +167,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play We Had a Good Run" aria-pressed="false" data-track="d3" data-title="We Had a Good Run">
+<button class="trk" type="button" aria-label="Play We Had a Good Run" data-track="d3" data-title="We Had a Good Run">
 <span class="trk-n">
 <span data-off><span>3</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -178,7 +180,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Needing Nothing More" aria-pressed="false" data-track="d4" data-title="Needing Nothing More">
+<button class="trk" type="button" aria-label="Play Needing Nothing More" data-track="d4" data-title="Needing Nothing More">
 <span class="trk-n">
 <span data-off><span>4</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -191,7 +193,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Beverly" aria-pressed="false" data-track="d5" data-title="Beverly">
+<button class="trk" type="button" aria-label="Play Beverly" data-track="d5" data-title="Beverly">
 <span class="trk-n">
 <span data-off><span>5</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -204,7 +206,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play A Love So Fine" aria-pressed="false" data-track="d6" data-title="A Love So Fine">
+<button class="trk" type="button" aria-label="Play A Love So Fine" data-track="d6" data-title="A Love So Fine">
 <span class="trk-n">
 <span data-off><span>6</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -217,7 +219,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play With a Little Hope" aria-pressed="false" data-track="d7" data-title="With a Little Hope">
+<button class="trk" type="button" aria-label="Play With a Little Hope" data-track="d7" data-title="With a Little Hope">
 <span class="trk-n">
 <span data-off><span>7</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -230,7 +232,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Reputations" aria-pressed="false" data-track="d8" data-title="Reputations">
+<button class="trk" type="button" aria-label="Play Reputations" data-track="d8" data-title="Reputations">
 <span class="trk-n">
 <span data-off><span>8</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -243,7 +245,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Lookin’ Back is My Disease" aria-pressed="false" data-track="d9" data-title="Lookin’ Back is My Disease">
+<button class="trk" type="button" aria-label="Play Lookin’ Back is My Disease" data-track="d9" data-title="Lookin’ Back is My Disease">
 <span class="trk-n">
 <span data-off><span>9</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -256,7 +258,7 @@
 </button>
 </li>
 <li>
-<button class="trk" type="button" aria-label="Play Voice of an Angel" aria-pressed="false" data-track="d10" data-title="Voice of an Angel">
+<button class="trk" type="button" aria-label="Play Voice of an Angel" data-track="d10" data-title="Voice of an Angel">
 <span class="trk-n">
 <span data-off><span>10</span></span>
 <span data-on hidden><span class="meter"><i></i><i></i><i></i></span></span>
@@ -270,7 +272,6 @@
 </li>
 
 </ol>
-<p class="meta mut">These demos use AI-assisted vocals and instruments. The film and album will be recorded with human artists.</p>
 </div>
 </div>
 </div>
@@ -299,6 +300,7 @@
 <h2 class="h2">Where the film stands</h2>
 <div class="two">
 <dl class="ledger">
+<div><dt>Slate</dt><dd class="lead">Second of three films. We are seeking investors for <a class="lk nb" href="nobody-owes-anybody.html"><em>Nobody Owes Anybody</em></a> first.</dd></div>
 <div><dt>Screenplay</dt><dd class="lead">Locked at 89 pages</dd></div>
 <div><dt>Schedule</dt><dd class="lead">30 shoot days, planned</dd></div>
 <div><dt>Music</dt><dd class="lead"><a class="lk" href="#songs">Ten original songs</a>, written, demoed and copyrighted</dd></div>
@@ -308,7 +310,7 @@
 <div class="meta mut">In the tradition of</div>
 <p class="lead" style="margin-top: 8px"><em>Once</em>, <em>Tender Mercies</em>, <em>Crazy Heart</em></p>
 <p class="body" style="margin-top: 8px">Small films in which the songs do the storytelling.</p>
-<a class="btn btn-ink" href="investors.html" style="margin-top: 32px">For investors</a>
+<a class="btn btn-ink" href="investors.html?about=duet" style="margin-top: 32px">For investors</a>
 </div>
 </div>
 </div>
@@ -318,21 +320,21 @@
 <section class="house grain closing">
 <div class="wrap sec stk" style="gap: 48px">
 <h2 class="h2">Next film</h2>
-<a class="lobby row" href="aileen.html">
+<div class="lobby row">
 <div class="poster" aria-hidden="true"><img src="assets/img/poster-aileen.jpg" alt="" loading="lazy" decoding="async"></div>
 <div class="lab">
 <div class="lab-top"><span class="meta mut">Contemporary mystery</span></div>
 <h3 class="h2 it">Aileen</h3>
 <p class="body measure">A producer dies. His assistant must uncover the secret of a singer no one has ever seen.</p>
-<span class="lk ui" style="margin-top: 8px">View film</span>
+<a class="lk ui lobby-a" href="aileen.html" style="margin-top: 8px">View film<span class="vh">: Aileen</span></a>
 </div>
-</a>
+</div>
 </div>
 </section>
 
 <div class="ctabar only-m">
 <div class="wrap" style="padding-top: 8px; padding-bottom: 8px">
-<a class="btn btn-gold block" href="investors.html">For investors</a>
+<a class="btn btn-gold block" href="investors.html?about=duet">For investors</a>
 </div>
 </div>
 </main>
@@ -374,11 +376,11 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
+<div class="stk" role="status" style="flex: 1 1 auto; min-width: 0; padding-left: 8px">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s" style="padding-left: 12px" data-bind="nowNote"></span></span>
 </div>
-<span class="meta time" aria-label="Time elapsed" data-bind="nowTime"></span>
+<span class="meta time"><span class="vh">Time elapsed </span><span data-bind="nowTime"></span></span>
 <button class="pb bare" type="button" aria-label="Close player" data-act="stop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>
