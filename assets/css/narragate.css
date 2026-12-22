@@ -56,7 +56,8 @@ body{margin:0}
 .hdr.lighth{background:var(--screen);color:var(--ink);border-bottom-color:var(--screen-line)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
-.logo img,.brandimg{display:block;width:auto}
+.logo img{display:block;width:auto}
+.brandimg{display:block;width:144px;height:auto}
 .logo .mk{height:32px}
 .logo .wd{height:20px}
 .nav-l{display:none}
@@ -66,6 +67,7 @@ body{margin:0}
 .hdr.lighth .nav-a[aria-current]{text-decoration-color:var(--brass)}
 .menu-b,.x-b{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .sheet{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;padding:8px 20px 32px;overflow:auto;background:var(--house-700);color:var(--light)}
+.sheet-h{justify-content:space-between}
 .sheet nav a{display:flex;align-items:center;min-height:64px;border-top:1px solid var(--house-600);text-decoration:none}
 .sheet nav a:last-child{border-bottom:1px solid var(--house-600)}
 .sheet nav a[aria-current]{color:var(--tungsten);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.3em}
@@ -156,12 +158,17 @@ body{margin:0}
 .pb.on{border-color:var(--tungsten);color:var(--tungsten)}
 .mini{position:sticky;bottom:0;z-index:25;background:var(--house-700);color:var(--light);border-top:1px solid var(--house-600)}
 .mini.broken .ell{white-space:normal}
-.mini.broken .mini-in{padding-block:8px}
+.mini.broken .mini-t{flex:1 1 auto;min-width:0;padding-left:8px}
+.mini-n{padding-left:12px}
+.mini-in{padding-block:8px}
+.mini-t{flex:1 1 auto;min-width:0;padding-left:8px}
+.mini-n{padding-left:12px}
 .mini-in{display:flex;align-items:center;gap:8px;min-height:64px}
 .time{font-variant-numeric:lining-nums tabular-nums;color:var(--muted);padding-inline:8px}
 .subnav{position:sticky;top:0;z-index:28;background:rgba(12,26,43,0.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--light);border-top:1px solid var(--house-600);border-bottom:1px solid var(--house-600)}
 .subnav-in{display:flex;align-items:center;gap:32px;height:64px}
 .subnav-l{display:flex;align-items:center;gap:24px;margin-left:auto}
+.ctabar .wrap{padding-block:8px}
 .ctabar{position:sticky;bottom:0;z-index:24;background:rgba(12,26,43,0.96);border-top:1px solid var(--house-600)}
 .has-mini .ctabar{bottom:64px}
 .panel{padding:24px;background:var(--screen-raised);box-shadow:inset 0 0 0 1px var(--screen-line);scroll-margin-top:96px;scroll-margin-bottom:24px}
@@ -293,6 +300,21 @@ html:has(.has-mini){scroll-padding-bottom:65px}
 @media(max-height:480px){.hdr,.subnav,.ctabar{position:static}.ng main [id]{scroll-margin-top:0 !important}}
 @media(max-width:899px) and (max-height:480px){.tb .btn.not-m{display:inline-flex !important}}
 @media(forced-colors:active){.hero-copy .h1{forced-color-adjust:none;color:CanvasText;background:Canvas}.hero .btn,.still .playbtn{background:Canvas}.hdr.lighth .logo img{background:var(--ivory);forced-color-adjust:none}}
+/* spacing helpers: a 4px scale for gaps and top margins */
+.start{align-items:flex-start}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}.g32{gap:32px}.g48{gap:48px}.g64{gap:64px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}.mt48{margin-top:48px}
+.mb8{margin-bottom:8px}.mb16{margin-bottom:16px}
+.ruled{padding-top:64px}
+/* a jump link lands below the sticky header */
+.anchor{scroll-margin-top:96px}
+/* a ruled heading with a line or two under it: characters, values, reasons */
+.point,.entry{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--screen-line)}
+.entry{padding-top:24px}
+.house .point{border-top-color:var(--house-600)}
+.dateline{display:flex;flex-wrap:wrap;gap:0 16px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.anyw{overflow-wrap:anywhere}
 /* static-site additions */
 [hidden]{display:none !important}
 [data-if],[data-on],[data-off]{display:contents}
