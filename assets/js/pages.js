@@ -82,10 +82,17 @@
     PARTS.forEach(function (part) { piece(document, part).replaceWith(document.importNode(piece(next, part), true)); });
     run('arrive', next);
     scroll(push ? 0 : place(), push);
+    if (!push) { settle(here, place()); }
     // Tell a screen reader where it is now, as a page load would.
     var head = document.querySelector('main h1') || document.getElementById('main');
     head.setAttribute('tabindex', '-1');
     head.focus({ preventScroll: true });
+  }
+
+  // Chrome also moves the page itself after Back or Forward, just after the swap
+  // and not always to the right place, so go to the place once more.
+  function settle(step, y) {
+    window.setTimeout(function () { if (here === step) { scroll(y); } }, 60);
   }
 
   // The page's description and sharing details, which the share sheet reads.

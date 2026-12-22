@@ -138,8 +138,8 @@
       if (ok) { drafts[payload.form] = null; }
       var shown = document.querySelector('[data-form="' + payload.form + '"]');
       if (!shown) {
-        // They are on another page. Say so when they come back, if it failed.
-        post[payload.form] = ok ? null : 'failed';
+        // They are on another page. Tell them when they come back.
+        post[payload.form] = ok ? 'sent' : 'failed';
         return;
       }
       post[payload.form] = null;
@@ -177,8 +177,8 @@
     }
   }
 
-  // What someone has written so far, kept while they look at another page with a
-  // song playing, and put back when they return. The privacy notice is a link
+  // What someone has written so far, kept while they look at another page of the
+  // site, and put back when they return. The privacy notice is a link
   // beside the consent box, so this is a well-trodden path. Held in memory only:
   // closing the tab forgets it.
   var drafts = {};
@@ -240,13 +240,17 @@
     visit++;
     // ?form=sent and ?form=failure show states that need a live server.
     var form = document.querySelector('[data-form]');
-    var going = form && post[form.getAttribute('data-form')];
-    state = { sending: going === 'sending', sent: view.param('form') === 'sent', failed: view.param('form') === 'failure' || going === 'failed', errs: {} };
+    var which = form && form.getAttribute('data-form');
+    var going = which && post[which];
+    state = { sending: going === 'sending', sent: view.param('form') === 'sent' || going === 'sent', failed: view.param('form') === 'failure' || going === 'failed', errs: {} };
     if (swapped) { giveBack(); }
     var about = view.param('about');
     var message = document.getElementById('message');
     if (message && !message.value && Object.prototype.hasOwnProperty.call(ABOUT, about)) { message.value = ABOUT[about]; }
     paint();
+    // Said once. The next visit starts a new request. The page has to be in its
+    // place first, or the message could end up off the screen.
+    if (going === 'sent') { post[which] = null; window.setTimeout(focusSent, 60); return; }
     if (swapped) { challenge(swapped); }
   });
 })(window.Narragate = window.Narragate || {});
