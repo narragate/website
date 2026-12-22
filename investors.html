@@ -39,7 +39,7 @@
 <script src="assets/js/controls.js?v=20261222-2" defer></script>
 <script src="assets/js/scene.js?v=20261222-2" defer></script>
 <script src="assets/js/forms.js?v=20261222-2" defer></script>
-<script src="assets/js/site.js?v=20261222-2" defer></script>
+<script src="assets/js/start.js?v=20261222-2" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -90,10 +90,10 @@
 <div class="panel stk g24">
 <div class="from">
 <img src="assets/img/howard-donnell-216.webp" width="216" height="270" alt="" decoding="async">
-<div class="stk g4"><h2 class="h3">Request the investor packet</h2><p class="meta mut">Howard Donnell will reply by email.</p></div>
+<div class="stk g4"><h2 class="h3"><span data-if="notSent">Request the investor packet</span><span data-if="sent" hidden>Request sent</span></h2><div data-if="notSent"><p class="meta mut">Howard Donnell will reply by email.</p></div></div>
 </div>
 <div data-if="notSent">
-<form class="stk g16" data-form="investor" novalidate>
+<form class="stk g16" data-form="investor" method="post" novalidate>
 <p class="meta mut">This packet is for <em>Nobody Owes Anybody</em>. To ask about <em>Duet</em> or <em>Aileen</em>, say so in the message.</p>
 <div class="fld">
 <label class="ui" for="fullname">Name</label>
@@ -135,12 +135,12 @@
 <div class="hp" aria-hidden="true"><label for="website-investor">Leave this empty</label><input id="website-investor" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div data-challenge class="cf-turnstile" data-sitekey="0x4AAAAAAFgMg8dvy9zgc3sj" data-theme="light"></div>
 <script>(function(){var el=document.querySelector('.cf-turnstile');if(el.clientWidth<300){el.setAttribute('data-size','compact');}})();</script>
+<noscript><p class="meta">This form needs JavaScript. Please write to <a class="lk" href="mailto:howard.donnell@narragate.com">howard.donnell@narragate.com</a> instead.</p></noscript>
 <button class="btn btn-ink block" type="submit" data-label="Send request">Send request</button>
 </form>
 </div>
 <div data-if="sent" hidden>
 <div class="stk g12" id="sent" tabindex="-1" role="status">
-<div class="ok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="ui">Request sent</span></div>
 <p class="body">Howard will reply by email with the NDA. That is step 2 of 4.</p>
 </div>
 </div>
@@ -234,7 +234,7 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk mini-t" role="status" data-act="openScene">
+<div class="stk mini-t" role="status" aria-atomic="false" data-act="openScene">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s mini-n" data-bind="nowNote"></span></span>
 </div>

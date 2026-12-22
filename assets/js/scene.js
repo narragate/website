@@ -30,7 +30,7 @@
     '<div class="scene-in">' +
       '<div class="scene-top"><a class="lk-q lk-b lead it" data-bind="sceneFilm"></a>' +
         '<button class="pb bare" type="button" aria-label="Close full screen" data-act="closeScene">' + icon('close') + '</button></div>' +
-      '<div class="scene-say" role="status"><h2 class="scene-title" id="scene-title" data-bind="nowTitle"></h2><p class="scene-note lead" data-bind="sceneNote"></p></div>' +
+      '<div class="scene-say" role="status" aria-atomic="false"><h2 class="scene-title" id="scene-title" data-bind="nowTitle"></h2><p class="scene-note lead" data-bind="sceneNote"></p></div>' +
       '<div class="scene-ctl">' +
         '<div class="reel"><svg viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true"><path></path></svg>' +
           '<svg class="reel-done" viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true"><path></path></svg>' +
@@ -46,6 +46,8 @@
     '</div>';
 
   var scene = null;
+  var linked = false; // opened by a song link, not by a button on the page
+  var pageTitle = ''; // the page's own title, while the scene shows the song's
   function part(sel) { return scene.querySelector(sel); }
 
   function build() {
@@ -57,15 +59,19 @@
     scene.innerHTML = HTML;
     document.querySelector('.ng').appendChild(scene);
     scene.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
-    scene.addEventListener('close', function () { scene.classList.remove('leaving'); still(); light(); });
     ['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(function (k) { scene.addEventListener(k, stir); });
     scene.addEventListener('keydown', keys);
+    // controls.js reads the finger or mouse on the slider, so keep the slider's
+    // own handling out of it. It still answers the keyboard and screen readers.
+    ['mousedown', 'touchstart'].forEach(function (k) { part('.reel').addEventListener(k, function (e) { e.preventDefault(); }, { passive: false }); });
+    // The film's name, on that film's own page: step out of the way.
+    part('.scene-top a').addEventListener('click', function () { if (this.pathname === window.location.pathname) { shut(); } });
     ng.controls.paint();
     dress();
   }
 
   // Left and right move through the song from anywhere in the scene. Space plays
-  // and pauses it, unless a button has the focus and will take the key itself.
+  // and pauses it, unless a control has the focus and may want the key itself.
   function keys(e) {
     if (e.altKey || e.ctrlKey || e.metaKey) { return; }
     if (e.key === ' ' && e.target === scene) { e.preventDefault(); player.toggle(); return; }
@@ -123,10 +129,11 @@
     var song = player.song();
     if (!scene || !song) { return; }
     var film = songs.film(song);
+    if (scene.open) { document.title = song.title + ', from ' + song.film + ' | Narragate Entertainment'; }
     if (scene.getAttribute('data-film') !== film.key) {
       scene.setAttribute('data-film', film.key);
       hang(film);
-      part('.scene-top a').href = film.page;
+      part('.scene-top a').href = view.root + film.page;
     }
     if (drawn !== song) {
       var d = outline(readings(song));
@@ -148,12 +155,18 @@
   // Four times a second, move the light toward the song's loudness. The
   // stylesheet eases between steps, so it breathes and never flickers.
   var beat = 0;
-  var level = 0.5;
+  var REST = 0.3; // where the stylesheet's own light sits on this scale
+  var level = REST;
   function light() {
     var on = !!scene && scene.open && player.playing() && !view.calm();
     if (scene) { scene.classList.toggle('paused', !player.playing()); }
     if (on && !beat) { beat = window.setInterval(shine, 250); }
-    if (!on && beat) { window.clearInterval(beat); beat = 0; }
+    if (on || !beat) { return; }
+    window.clearInterval(beat);
+    beat = 0;
+    // Back to an even light, so a pause in a quiet moment is not left in the dark.
+    level = REST;
+    part('.scene-veil').style.opacity = '';
   }
   function shine() {
     var song = player.song();
@@ -162,8 +175,8 @@
     var range = span(song, list);
     var v = list[Math.min(list.length - 1, Math.floor(player.now() * 2))];
     var want = Math.max(0, Math.min(1, (v - range[0]) / Math.max(0.05, range[1] - range[0])));
-    level += (want - level) * 0.4;
-    part('.scene-veil').style.opacity = (0.66 - 0.5 * level).toFixed(3);
+    level += (want - level) * 0.25;
+    part('.scene-veil').style.opacity = (0.46 - 0.34 * level).toFixed(3);
   }
   // A song's usual quiet and usual loud, so a gentle song lights up as much as a
   // big one does.
@@ -184,8 +197,10 @@
     if (view.calm() || !view.media('(hover: hover)')) { return; }
     idle = window.setTimeout(function () {
       var on = document.activeElement;
-      var busy = on && on !== scene && scene.contains(on) && on.matches(':focus-visible');
-      if (scene.open && player.playing() && !busy) { scene.classList.add('idle'); }
+      // Not while the pointer rests on a control or the keyboard is on one.
+      var busy = part('.scene-ctl').matches(':hover') || part('.scene-top').matches(':hover') ||
+        (on && on !== scene && scene.contains(on) && on.matches(':focus-visible'));
+      if (busy) { stir(); } else if (scene.open && player.playing()) { scene.classList.add('idle'); }
     }, 4000);
   }
   function still() { window.clearTimeout(idle); scene.classList.remove('idle'); }
@@ -197,6 +212,8 @@
     build();
     if (scene.open) { return; }
     scene.classList.remove('leaving');
+    pageTitle = document.title;
+    linked = !e;
     scene.showModal();
     // After a tap or a click, focus the scene itself. From the keyboard, or from
     // a link that waits for Play, focus Play.
@@ -206,12 +223,24 @@
     stir();
   }
 
+  // Fade out, then close. `shut` closes at once.
   function close() {
-    if (!scene || !scene.open) { return; }
-    if (view.calm()) { scene.close(); return; }
-    if (scene.classList.contains('leaving')) { return; }
+    if (!scene || !scene.open || scene.classList.contains('leaving')) { return; }
+    if (view.calm()) { shut(); return; }
     scene.classList.add('leaving');
-    window.setTimeout(function () { if (scene.classList.contains('leaving')) { scene.close(); } }, 320);
+    window.setTimeout(function () { if (scene.classList.contains('leaving')) { shut(); } }, 320);
+  }
+  function shut() {
+    if (!scene || !scene.open) { return; }
+    document.title = pageTitle;
+    scene.close();
+    scene.classList.remove('leaving');
+    // Focus goes back to whatever opened the scene. A link from outside opened
+    // it with nothing to go back to, so go to the song on the page.
+    var row = linked && player.song() && document.querySelector('[data-track="' + player.song().id + '"]');
+    if (row) { row.focus({ preventScroll: true }); }
+    still();
+    light();
   }
 
   view.on('openScene', function (el, e) { open(e); });
@@ -226,9 +255,9 @@
 
   // ---------------------------------------------------------------- song links
   var saying = 0;
-  function told(btn, what) {
-    btn.textContent = what;
-    part('[data-said]').textContent = what;
+  function told(btn, done) {
+    btn.textContent = done ? 'Copied' : 'Not copied';
+    part('[data-said]').textContent = done ? 'Link copied' : 'The link was not copied';
     window.clearTimeout(saying);
     saying = window.setTimeout(function () { btn.textContent = SHARE; part('[data-said]').textContent = ''; }, 2400);
   }
@@ -239,13 +268,16 @@
       navigator.share({ title: song.title + ', from ' + song.film, url: link }).catch(function () { /* they changed their mind */ });
       return;
     }
-    if (!navigator.clipboard) { told(btn, 'Link not copied'); return; }
-    navigator.clipboard.writeText(link).then(function () { told(btn, 'Link copied'); }, function () { told(btn, 'Link not copied'); });
+    if (!navigator.clipboard) { told(btn, false); return; }
+    navigator.clipboard.writeText(link).then(function () { told(btn, true); }, function () { told(btn, false); });
   });
 
   // music.html?song=words opens that song. A browser will not start sound by
-  // itself, so the scene waits for Play.
-  function fromLink() {
+  // itself, so the scene waits for Play. Only for someone following the link: on
+  // the way back through the history, leave the visitor's own song alone.
+  function fromLink(swapped) {
+    var how = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (swapped || (how && how.type === 'back_forward')) { return; }
     var song = songs.bySlug(view.param('song'));
     if (!song || player.playing()) { return; }
     if (player.song() !== song) { player.cue(song); }
@@ -256,12 +288,16 @@
   // Get the picture and the readings ready soon after a song starts, so they are
   // there when the scene opens. The song's own file goes first.
   var ready = 0;
+  var was = false;
   player.on('change', function () {
+    // Never hide the controls from someone who now needs them.
+    if (scene && scene.open && player.playing() !== was) { if (was) { still(); } else { stir(); } }
+    was = player.playing();
     if (!scene && player.playing() && !ready) { ready = window.setTimeout(build, 1200); }
-    if (scene && scene.open && !player.song()) { scene.close(); }
+    if (!player.song()) { shut(); }
     dress();
     light();
   });
-  ng.pages.onLeave(function () { if (scene && scene.open) { scene.close(); } });
+  ng.pages.onLeave(shut);
   ng.pages.onArrive(fromLink);
 })(window.Narragate = window.Narragate || {});

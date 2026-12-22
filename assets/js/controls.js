@@ -40,17 +40,22 @@
   // pointing, not where the song is.
   var aiming = false;
   var aim = 0;
+  var said = null; // the song the sliders last spoke about
   function paintTime() {
     var song = player.song();
     if (!song) { return; }
     var at = aiming ? aim : player.time();
+    var news = said !== song;
+    said = song;
     view.all('[data-seek]').forEach(function (bar) {
       bar.max = song.len;
       if (Number(bar.value) !== at) { bar.value = at; }
+      // A slider that is switched off drops the focus, so hand it to Play first.
+      if (player.broken() && bar === document.activeElement) { bar.closest('.mini, .scene').querySelector('[data-act="toggleNow"]').focus(); }
       bar.disabled = player.broken();
       (bar.closest('.reel') || bar).style.setProperty('--f', song.len ? Math.min(at / song.len, 1) : 0);
       // Not every second while it has focus, or a screen reader would never stop.
-      if (aiming || !player.playing() || bar !== document.activeElement || !bar.hasAttribute('aria-valuetext')) { say(bar, at); }
+      if (news || aiming || !player.playing() || bar !== document.activeElement || !bar.hasAttribute('aria-valuetext')) { say(bar, at); }
     });
     view.write({ nowTime: view.clock(at) });
   }
@@ -79,21 +84,37 @@
   // The slider in the scene has no handle to grab, and phones differ on whether
   // a tap on a bare track counts. So a finger or mouse anywhere on it is read
   // here, and the real slider underneath serves the keyboard and screen readers.
-  var held = null;
+  var held = null; // the slider being moved, and the finger moving it
   function under(e) {
-    var box = held.getBoundingClientRect();
-    return Math.round(Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)) * player.song().len);
+    var box = held.reel.getBoundingClientRect();
+    // No width: the scene closed under the finger.
+    return box.width ? Math.round(Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)) * player.song().len) : null;
+  }
+  function drop() { if (held) { held = null; giveUp(); } }
+  function follow(e, then) {
+    if (!held || e.pointerId !== held.finger) { return; }
+    var at = player.song() ? under(e) : null;
+    if (at === null) { drop(); return; }
+    then(at);
   }
   document.addEventListener('pointerdown', function (e) {
     var reel = e.target.closest('.reel');
-    if (!reel || e.button || !player.song() || player.broken()) { return; }
-    held = reel;
+    if (!reel || held || e.button || e.ctrlKey || !player.song() || player.broken()) { return; }
+    held = { reel: reel, finger: e.pointerId };
     try { reel.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works over the slider */ }
-    point(under(e));
+    follow(e, point);
   });
-  document.addEventListener('pointermove', function (e) { if (held && player.song()) { point(under(e)); } });
-  document.addEventListener('pointerup', function (e) { if (held && player.song()) { letGo(under(e)); } held = null; });
-  document.addEventListener('pointercancel', function () { if (held) { held = null; giveUp(); } });
+  document.addEventListener('pointermove', function (e) {
+    // The button came up somewhere we did not hear about.
+    if (held && e.pointerId === held.finger && !e.buttons) { drop(); return; }
+    follow(e, point);
+  });
+  document.addEventListener('pointerup', function (e) {
+    follow(e, function (at) { held = null; letGo(at); });
+  });
+  ['pointercancel', 'lostpointercapture'].forEach(function (k) {
+    document.addEventListener(k, function (e) { if (held && e.pointerId === held.finger) { drop(); } });
+  });
 
   // ---------------------------------------------------------------- buttons
   view.on('toggleNow', function () { player.toggle(); });

@@ -36,6 +36,7 @@
       // Only while the message shows: a hidden one would still be read out.
       if (bad) { el.setAttribute('aria-describedby', 'err-' + el.id); } else { el.removeAttribute('aria-describedby'); }
     });
+    view.all('.panel').forEach(function (el) { el.classList.toggle('done', state.sent); });
     view.all('[data-form] button[type="submit"]').forEach(function (btn) {
       // Not `disabled`: that would drop keyboard focus while the form sends.
       btn.setAttribute('aria-disabled', state.sending ? 'true' : 'false');
@@ -172,8 +173,39 @@
     }
   }
 
+  // What someone has written so far, kept while they look at another page with a
+  // song playing, and put back when they return. The privacy notice is a link
+  // beside the consent box, so this is a well-trodden path. Held in memory only:
+  // closing the tab forgets it.
+  var drafts = {};
+  function fields(form) {
+    return Array.prototype.filter.call(form.elements, function (f) { return f.id && f.name && f.name !== 'website' && f.type !== 'hidden'; });
+  }
+  function keep() {
+    var form = document.querySelector('[data-form]');
+    if (!form) { return; }
+    var draft = {};
+    fields(form).forEach(function (f) { draft[f.id] = f.type === 'checkbox' ? f.checked : f.value; });
+    drafts[form.getAttribute('data-form')] = state.sent || state.sending ? null : draft;
+  }
+  function giveBack() {
+    var form = document.querySelector('[data-form]');
+    var draft = form && drafts[form.getAttribute('data-form')];
+    if (!draft) { return; }
+    fields(form).forEach(function (f) {
+      if (draft[f.id] === undefined) { return; }
+      if (f.type === 'checkbox') { f.checked = draft[f.id]; } else { f.value = draft[f.id]; }
+    });
+  }
+
   // The human check sets itself up when a page loads. On a page that was swapped
-  // in, it has to be asked.
+  // in, it has to be asked, and on the way out it has to be taken down.
+  function dismiss() {
+    var box = document.querySelector('[data-challenge]');
+    if (box && window.turnstile && window.turnstile.remove) {
+      try { window.turnstile.remove(box); } catch (e) { /* it was never set up */ }
+    }
+  }
   function challenge(swapped) {
     var box = document.querySelector('[data-challenge]');
     var src = swapped.querySelector('script[src*="turnstile"]');
@@ -190,10 +222,12 @@
     document.head.appendChild(script);
   }
 
+  ng.pages.onLeave(function () { keep(); dismiss(); });
   ng.pages.onArrive(function (swapped) {
     visit++;
     // ?form=sent and ?form=failure show states that need a live server.
     state = { sending: false, sent: view.param('form') === 'sent', failed: view.param('form') === 'failure', errs: {} };
+    if (swapped) { giveBack(); }
     var about = view.param('about');
     var message = document.getElementById('message');
     if (message && !message.value && Object.prototype.hasOwnProperty.call(ABOUT, about)) { message.value = ABOUT[about]; }

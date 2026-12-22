@@ -37,7 +37,7 @@
 <script src="assets/js/controls.js?v=20261222-2" defer></script>
 <script src="assets/js/scene.js?v=20261222-2" defer></script>
 <script src="assets/js/forms.js?v=20261222-2" defer></script>
-<script src="assets/js/site.js?v=20261222-2" defer></script>
+<script src="assets/js/start.js?v=20261222-2" defer></script>
 </head>
 <body>
 <div class="ng">
@@ -136,7 +136,7 @@
 <span data-if="nowOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg></span>
 </button>
 <button class="pb bare not-s" type="button" aria-label="Next song" data-act="next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.5l8 5.5-8 5.5z"></path><path d="M17 6.5v11"></path></svg></button>
-<div class="stk mini-t" role="status" data-act="openScene">
+<div class="stk mini-t" role="status" aria-atomic="false" data-act="openScene">
 <span class="ui ell" data-bind="nowTitle"></span>
 <span class="meta mut ell"><em data-bind="nowFilm"></em><span class="not-s mini-n" data-bind="nowNote"></span></span>
 </div>
