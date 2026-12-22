@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var TRACKS = [{"id": "n1", "n": "1", "title": "Rockwood", "note": "", "film": "Nobody Owes Anybody", "src": "assets/audio/nobody-owes-anybody-01-rockwood.mp3"}, {"id": "n2", "n": "2", "title": "The Walk up Knox Hill", "note": "", "film": "Nobody Owes Anybody", "src": "assets/audio/nobody-owes-anybody-02-the-walk-up-knox-hill.mp3"}, {"id": "d1", "n": "1", "title": "Gritty Life", "note": "Ethan in a bar, early on: whiskey, wit and nowhere to go.", "film": "Duet", "src": "assets/audio/duet-01-gritty-life.mp3"}, {"id": "d2", "n": "2", "title": "Words", "note": "Annie at choir rehearsal. Ethan hears her and knows.", "film": "Duet", "src": "assets/audio/duet-02-words.mp3"}, {"id": "d3", "n": "3", "title": "We Had a Good Run", "note": "Annie records alone, for Ethan to carry to Nashville.", "film": "Duet", "src": "assets/audio/duet-03-we-had-a-good-run.mp3"}, {"id": "d4", "n": "4", "title": "Needing Nothing More", "note": "Their first duet, at a café, just before the accident.", "film": "Duet", "src": "assets/audio/duet-04-needing-nothing-more.mp3"}, {"id": "d5", "n": "5", "title": "Beverly", "note": "An old, unreleased love song that surfaces in rehab.", "film": "Duet", "src": "assets/audio/duet-05-beverly.mp3"}, {"id": "d6", "n": "6", "title": "A Love So Fine", "note": "The second duet: love lasts when both can bend.", "film": "Duet", "src": "assets/audio/duet-06-a-love-so-fine.mp3"}, {"id": "d7", "n": "7", "title": "With a Little Hope", "note": "Annie, on her own, after Ethan pulls away.", "film": "Duet", "src": "assets/audio/duet-07-with-a-little-hope.mp3"}, {"id": "d8", "n": "8", "title": "Reputations", "note": "Ethan’s pride, and what his name has cost him.", "film": "Duet", "src": "assets/audio/duet-08-reputations.mp3"}, {"id": "d9", "n": "9", "title": "Lookin’ Back is My Disease", "note": "Ethan counts what he wasted and who he hurt.", "film": "Duet", "src": "assets/audio/duet-09-lookin-back-is-my-disease.mp3"}, {"id": "d10", "n": "10", "title": "Voice of an Angel", "note": "The final scene. Ethan tells Annie the truth.", "film": "Duet", "src": "assets/audio/duet-10-voice-of-an-angel.mp3"}, {"id": "a1", "n": "1", "title": "Head in the Clouds", "note": "", "film": "Aileen", "src": "assets/audio/aileen-01-head-in-the-clouds.mp3"}, {"id": "a2", "n": "2", "title": "Where Mermaids Sing", "note": "", "film": "Aileen", "src": "assets/audio/aileen-02-where-mermaids-sing.mp3"}, {"id": "a3", "n": "3", "title": "Marked by Love and Shadow", "note": "", "film": "Aileen", "src": "assets/audio/aileen-03-marked-by-love-and-shadow.mp3"}, {"id": "a4", "n": "4", "title": "Loveless Fool", "note": "", "film": "Aileen", "src": "assets/audio/aileen-04-loveless-fool.mp3"}];
+  var TRACKS = [{"id": "n1", "n": "1", "title": "Rockwood", "note": "", "film": "Nobody Owes Anybody", "src": "assets/audio/nobody-owes-anybody-01-rockwood.mp3", "len": 148}, {"id": "n2", "n": "2", "title": "The Walk up Knox Hill", "note": "", "film": "Nobody Owes Anybody", "src": "assets/audio/nobody-owes-anybody-02-the-walk-up-knox-hill.mp3", "len": 190}, {"id": "d1", "n": "1", "title": "Gritty Life", "note": "Ethan in a bar, early on: whiskey, wit and nowhere to go.", "film": "Duet", "src": "assets/audio/duet-01-gritty-life.mp3", "len": 199}, {"id": "d2", "n": "2", "title": "Words", "note": "Annie at choir rehearsal. Ethan hears her and knows.", "film": "Duet", "src": "assets/audio/duet-02-words.mp3", "len": 197}, {"id": "d3", "n": "3", "title": "We Had a Good Run", "note": "Annie records alone, for Ethan to carry to Nashville.", "film": "Duet", "src": "assets/audio/duet-03-we-had-a-good-run.mp3", "len": 204}, {"id": "d4", "n": "4", "title": "Needing Nothing More", "note": "Their first duet, at a café, just before the accident.", "film": "Duet", "src": "assets/audio/duet-04-needing-nothing-more.mp3", "len": 203}, {"id": "d5", "n": "5", "title": "Beverly", "note": "An old, unreleased love song that surfaces in rehab.", "film": "Duet", "src": "assets/audio/duet-05-beverly.mp3", "len": 230}, {"id": "d6", "n": "6", "title": "A Love So Fine", "note": "The second duet: love lasts when both can bend.", "film": "Duet", "src": "assets/audio/duet-06-a-love-so-fine.mp3", "len": 252}, {"id": "d7", "n": "7", "title": "With a Little Hope", "note": "Annie, on her own, after Ethan pulls away.", "film": "Duet", "src": "assets/audio/duet-07-with-a-little-hope.mp3", "len": 196}, {"id": "d8", "n": "8", "title": "Reputations", "note": "Ethan’s pride, and what his name has cost him.", "film": "Duet", "src": "assets/audio/duet-08-reputations.mp3", "len": 230}, {"id": "d9", "n": "9", "title": "Lookin’ Back is My Disease", "note": "Ethan counts what he wasted and who he hurt.", "film": "Duet", "src": "assets/audio/duet-09-lookin-back-is-my-disease.mp3", "len": 210}, {"id": "d10", "n": "10", "title": "Voice of an Angel", "note": "The final scene. Ethan tells Annie the truth.", "film": "Duet", "src": "assets/audio/duet-10-voice-of-an-angel.mp3", "len": 212}, {"id": "a1", "n": "1", "title": "Head in the Clouds", "note": "", "film": "Aileen", "src": "assets/audio/aileen-01-head-in-the-clouds.mp3", "len": 238}, {"id": "a2", "n": "2", "title": "Where Mermaids Sing", "note": "", "film": "Aileen", "src": "assets/audio/aileen-02-where-mermaids-sing.mp3", "len": 208}, {"id": "a3", "n": "3", "title": "Marked by Love and Shadow", "note": "", "film": "Aileen", "src": "assets/audio/aileen-03-marked-by-love-and-shadow.mp3", "len": 243}, {"id": "a4", "n": "4", "title": "Loveless Fool", "note": "", "film": "Aileen", "src": "assets/audio/aileen-04-loveless-fool.mp3", "len": 242}];
   // Song paths are relative to the site root, wherever this page's address is.
   var ROOT = (document.currentScript ? document.currentScript.src : '').split('assets/js/')[0];
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -26,6 +26,7 @@
     paused: false,
     t: 0,
     broken: false,
+    wait: false,
     sending: false,
     sent: params.get('form') === 'sent',
     failed: params.get('form') === 'failure',
@@ -43,6 +44,7 @@
     state.t = known && typeof saved.t === 'number' && saved.t > 0 && isFinite(saved.t) ? Math.floor(saved.t) : 0;
     state.paused = known;
     state.broken = false;
+    state.wait = false;
   }
   restore();
 
@@ -86,16 +88,19 @@
 
     var text = {
       nowTitle: n ? n.title : '',
-      nowFilm: !n ? '' : (state.broken ? 'This song didn’t load. Press Play to try again.' : n.film),
-      nowNote: n && !state.broken ? n.note : '',
-      nowTime: clock(state.t)
+      nowFilm: !n ? '' : (state.broken ? 'This song didn’t load. Press Play to try again.' : (state.wait ? 'Loading…' : n.film)),
+      nowNote: n && !state.broken && !state.wait ? n.note : '',
+      nowLen: n ? clock(n.len) : ''
     };
     // Write only what changed, so a screen reader hears a new song once.
     all('[data-bind]').forEach(function (el) {
       var v = text[el.getAttribute('data-bind')];
-      if (el.textContent !== v) { el.textContent = v; }
+      if (v !== undefined && el.textContent !== v) { el.textContent = v; }
     });
     all('[data-label="nowLabel"]').forEach(function (el) { el.setAttribute('aria-label', state.paused ? 'Play' : 'Pause'); });
+
+    paintTime();
+    tellSystem();
 
     var root = document.querySelector('.ng');
     if (root) { root.classList.toggle('has-mini', !!n); }
@@ -112,9 +117,45 @@
     all('[data-form] button[type="submit"]').forEach(function (btn) {
       // Not `disabled`: that would drop keyboard focus while the form sends.
       btn.setAttribute('aria-disabled', state.sending ? 'true' : 'false');
-      btn.textContent = state.sending ? 'Sending...' : (btn.getAttribute('data-label') || btn.textContent);
+      btn.textContent = state.sending ? 'Sending…' : (btn.getAttribute('data-label') || btn.textContent);
     });
     save();
+  }
+
+  // The time and the position slider. While the visitor is moving the slider,
+  // it shows where they are pointing, not where the song is.
+  var seeking = false;
+  function paintTime() {
+    var n = now();
+    var bar = document.querySelector('[data-seek]');
+    if (!n || !bar) { return; }
+    if (!seeking) { bar.max = n.len; bar.value = state.t; }
+    var at = Number(bar.value);
+    bar.disabled = state.broken;
+    bar.style.setProperty('--f', n.len ? Math.min(at / n.len, 1) : 0);
+    all('[data-bind="nowTime"]').forEach(function (el) { el.textContent = clock(at); });
+    // Not every second while it has focus, or a screen reader would never stop.
+    if (seeking || state.paused || bar !== document.activeElement || !bar.hasAttribute('aria-valuetext')) {
+      bar.setAttribute('aria-valuetext', clock(at) + ' of ' + clock(n.len));
+    }
+  }
+
+  // Name the song on a phone's lock screen, and let its buttons work.
+  var media = window.MediaMetadata && navigator.mediaSession ? navigator.mediaSession : null;
+  var POSTERS = { 'Nobody Owes Anybody': 'poster-nobody-owes-anybody', Duet: 'poster-duet', Aileen: 'poster-aileen' };
+  var told = null;
+  function tellSystem() {
+    if (!media) { return; }
+    var n = now();
+    media.playbackState = !n ? 'none' : (state.paused ? 'paused' : 'playing');
+    if (told === (n && n.id)) { return; }
+    told = n && n.id;
+    media.metadata = !n ? null : new window.MediaMetadata({
+      title: n.title,
+      artist: 'Narragate Entertainment',
+      album: n.film,
+      artwork: [{ src: ROOT + 'assets/img/' + POSTERS[n.film] + '-480.webp', sizes: '480x720', type: 'image/webp' }]
+    });
   }
 
   function set(next) {
@@ -150,7 +191,17 @@
     audio.load();
   }
 
+  // Say so if a song is slow to arrive, but not for a brief wait.
+  var slow = 0;
+  function watch() {
+    window.clearTimeout(slow);
+    slow = window.setTimeout(function () {
+      if (state.cur && !state.paused && audio.readyState < 3) { set({ wait: true }); }
+    }, 400);
+  }
+
   function play() {
+    watch();
     var p = audio.play();
     if (p && p.catch) {
       p.catch(function (err) {
@@ -158,20 +209,21 @@
         if (err && err.name === 'AbortError') { return; }
         // Autoplay refused, or the file would not load. Show it as paused
         // rather than pretending something is playing.
-        set({ paused: true });
+        set({ paused: true, wait: false });
       });
     }
   }
 
   function start(track) {
     load(track, 0);
-    set({ cur: track.id, paused: false, t: 0, broken: false });
+    seeking = false;
+    set({ cur: track.id, paused: false, t: 0, broken: false, wait: false });
     play();
   }
 
   function pause() {
     audio.pause();
-    set({ paused: true });
+    set({ paused: true, wait: false });
   }
 
   function toggleTrack(id) {
@@ -196,6 +248,19 @@
     start(list[(list.indexOf(now()) + dir + list.length) % list.length]);
   }
 
+  // Go to a point in the song. If the file is not ready, it starts from there.
+  function seek(t) {
+    var n = now();
+    seeking = false;
+    if (!n) { return; }
+    state.t = Math.max(0, Math.min(Math.floor(t), n.len));
+    if (audio.getAttribute('data-id') === n.id && !audio.error) {
+      if (audio.readyState > 0) { audio.currentTime = Math.min(state.t, audio.duration || state.t); } else { seekTo = state.t; }
+    }
+    paintTime();
+    save();
+  }
+
   function stop() {
     // The bar is about to be hidden. If focus is in it, send focus back to the
     // song's own button, or to the page if that song is not on it.
@@ -203,7 +268,8 @@
     var back = from && from.closest('.mini')
       ? (document.querySelector('[data-track="' + state.cur + '"]') || document.getElementById('main')) : null;
     unload();
-    set({ cur: null, paused: false, t: 0, broken: false });
+    seeking = false;
+    set({ cur: null, paused: false, t: 0, broken: false, wait: false });
     if (!back) { return; }
     if (back.id === 'main') { back.setAttribute('tabindex', '-1'); }
     back.focus({ preventScroll: true });
@@ -217,8 +283,14 @@
   audio.addEventListener('timeupdate', function () {
     if (!state.cur || seekTo > 0 || audio.error) { return; }
     state.t = Math.floor(audio.currentTime);
-    all('[data-bind="nowTime"]').forEach(function (el) { el.textContent = clock(state.t); });
+    paintTime();
     save();
+  });
+
+  audio.addEventListener('waiting', watch);
+  audio.addEventListener('playing', function () {
+    window.clearTimeout(slow);
+    if (state.wait) { set({ wait: false }); }
   });
 
   // Media keys and the browser can start or stop the audio too. Follow the
@@ -228,18 +300,18 @@
   });
 
   audio.addEventListener('pause', function () {
-    if (state.cur && !state.paused && audio.paused && !audio.ended) { set({ paused: true }); }
+    if (state.cur && !state.paused && audio.paused && !audio.ended) { set({ paused: true, wait: false }); }
   });
 
   // Run on to the next song in the same film, the way an album does, and stop
   // after the last one.
   audio.addEventListener('ended', function () {
     var list = film();
-    if (list.indexOf(now()) === list.length - 1) { set({ paused: true, t: 0 }); } else { step(1); }
+    if (list.indexOf(now()) === list.length - 1) { set({ paused: true, t: 0, wait: false }); } else { step(1); }
   });
 
   audio.addEventListener('error', function () {
-    if (state.cur) { set({ paused: true, broken: true }); }
+    if (state.cur) { set({ paused: true, broken: true, wait: false }); }
   });
 
   // Back and Forward can bring a page back exactly as it was left: menu open,
@@ -248,7 +320,42 @@
     if (!e.persisted) { return; }
     unload();
     restore();
+    all('.poster').forEach(function (el) { el.style.viewTransitionName = ''; });
     set({ menu: false });
+  });
+
+  // The slider. Moving it shows the new time; letting go moves the song.
+  function onSeek(e) { return e.target && e.target.hasAttribute && e.target.hasAttribute('data-seek'); }
+  document.addEventListener('input', function (e) { if (onSeek(e)) { seeking = true; paintTime(); } });
+  document.addEventListener('change', function (e) { if (onSeek(e)) { seek(Number(e.target.value)); } });
+  // A swipe that starts on the slider but scrolls the page is not a seek: put
+  // the slider back. A drag cut short by leaving the window counts as let go.
+  document.addEventListener('pointercancel', function (e) { if (onSeek(e)) { seeking = false; paintTime(); } });
+  document.addEventListener('focusout', function (e) { if (seeking && onSeek(e)) { seek(Number(e.target.value)); } });
+  // The arrow keys move five seconds. The browser's own step is one.
+  document.addEventListener('keydown', function (e) {
+    var by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (!by || !onSeek(e) || e.altKey || e.ctrlKey || e.metaKey) { return; }
+    e.preventDefault();
+    seek(state.t + by);
+    e.target.setAttribute('aria-valuetext', clock(state.t) + ' of ' + clock(now().len));
+  });
+
+  if (media) {
+    [['play', function () { if (state.paused) { toggleNow(); } }], ['pause', pause],
+      ['previoustrack', function () { step(-1); }], ['nexttrack', function () { step(1); }],
+      ['seekto', function (d) { seek(d.seekTime); }]].forEach(function (h) {
+      try { media.setActionHandler(h[0], h[1]); } catch (e) { /* this browser has no such button */ }
+    });
+  }
+
+  // ---------------------------------------------------------------- posters
+  // Name the poster that was picked, so it can travel to the film's page. Two
+  // posters with one name would cancel the effect, so the others give theirs up.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('.lobby-a');
+    var picked = link && link.closest('.lobby').querySelector('.poster');
+    if (picked) { all('.poster').forEach(function (el) { el.style.viewTransitionName = el === picked ? 'poster' : 'none'; }); }
   });
 
   // ---------------------------------------------------------------- menu
@@ -331,7 +438,7 @@
     var form = e.target;
     if (!form.hasAttribute('data-form')) { return; }
     e.preventDefault();
-    if (state.sending) { return; }
+    if (state.sending || state.sent) { return; }
     var f = form.elements;
     var next = {
       name: !f.fullname.value.trim(),
@@ -371,7 +478,7 @@
 
     set({ sending: true, failed: false, errs: {} });
 
-    // Give up after 30 seconds rather than leave the button on "Sending...".
+    // Give up after 30 seconds rather than leave the button on "Sending…".
     var stopper = window.AbortController ? new window.AbortController() : null;
     var timer = window.setTimeout(function () { if (stopper) { stopper.abort(); } }, 30000);
 
@@ -423,10 +530,13 @@
   // The Play label replaces a song button's text for screen readers, so point
   // to the line that describes the song.
   all('[data-track]').forEach(function (btn) {
-    var note = btn.querySelector('.meta');
-    if (!note || !note.textContent) { return; }
-    note.id = 'note-' + btn.getAttribute('data-track');
-    btn.setAttribute('aria-describedby', note.id);
+    var ids = [];
+    all('.meta, .trk-d', btn).forEach(function (el, i) {
+      if (!el.textContent) { return; }
+      el.id = 'note-' + btn.getAttribute('data-track') + (i ? '-' + i : '');
+      ids.push(el.id);
+    });
+    if (ids.length) { btn.setAttribute('aria-describedby', ids.join(' ')); }
   });
 
   // A link can say what it is about, as in contact.html?about=table-read. That

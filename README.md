@@ -26,7 +26,7 @@ The website for Narragate Entertainment LLC, an independent film company in West
 | `assets/css/` | `narragate.css` (the stylesheet) and `fonts.css` (the `@font-face` rules, including a stand-in shown while EB Garamond loads) |
 | `assets/js/` | `site.js`: the menu, the song player and the forms |
 | `assets/fonts/` | EB Garamond and Outfit as variable `.woff2` files, with their licenses |
-| `assets/img/` | The Narragate logos, the film artwork and posters, stills, share images and the film-grain texture |
+| `assets/img/` | The Narragate logos, the film artwork and posters, stills, share images and the film-grain texture. Posters, the hero, the teaser still and the portrait are `.webp`, each with a smaller size for phones |
 | `assets/audio/` | The sixteen songs, named `<film>-<nn>-<slug>.mp3` |
 | `assets/favicon/` | The favicon set: the gold mark on navy |
 | `worker/` | The Cloudflare Worker behind the two forms. Deployed separately from the pages. |
@@ -56,7 +56,7 @@ The stylesheet and script links end in `?v=` and a date. Change the date on ever
 
 - **The forms depend on the Worker.** `site.js` posts to `api.narragate.com`, a Cloudflare Worker that records each submission in KV and emails the notification. The code is in `worker/`; see `worker/README.md` for the deploy steps. If the Worker is down or not deployed, the forms show their failure state.
 - **Turnstile is live** with the real widget for `narragate.com`, `www.narragate.com` and `narragate.github.io`. If the site ever moves to another hostname, add it to the widget or the forms will reject every submission.
-- **The songs play on the site.** All sixteen are in `assets/audio/` as MP3 and wired to the player, which runs on through a film's tracks in order and stops after the last one.
+- **The songs play on the site.** All sixteen are in `assets/audio/` as MP3 and wired to the player, which runs on through a film's tracks in order and stops after the last one. Each song's length is written twice: `len` in `TRACKS` in `site.js`, and the time beside it on the page.
 - **The teaser and short films open YouTube** in a new tab.
 - **The investor legal notice is a draft that counsel has not reviewed.** It is live on `investors.html` and is marked with an HTML comment in the source. It was written to be conventional and accurate for a pre-offering page, but securities wording is a lawyer's call. Replace it before relying on it.
 - **The privacy notice describes the system as built** — what the two forms collect, the IP, country and user-agent recorded with a submission, Cloudflare and Resend as processors, and a two-year retention period. If the forms or the Worker change, `privacy.html` has to change with them.
@@ -66,7 +66,7 @@ The stylesheet and script links end in `?v=` and a date. Change the date on ever
 | Address | Shows |
 | --- | --- |
 | `investors.html?form=failure` | The message shown when a request fails to send |
-| `investors.html?form=sent` | The confirmation, with step 1 ticked |
+| `investors.html?form=sent` | The confirmation, with step 1 checked off |
 | `duet.html?teaser=ended` | What the teaser frame offers once the teaser ends |
 
 Two addresses start the visitor's message for them, so the email shows what it is about: `contact.html?about=table-read` and `investors.html?about=duet`. The wording is in `ABOUT` in `site.js`.
