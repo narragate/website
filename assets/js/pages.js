@@ -82,17 +82,27 @@
     PARTS.forEach(function (part) { piece(document, part).replaceWith(document.importNode(piece(next, part), true)); });
     run('arrive', next);
     scroll(push ? 0 : place(), push);
-    if (!push) { settle(here, place()); }
     // Tell a screen reader where it is now, as a page load would.
     var head = document.querySelector('main h1') || document.getElementById('main');
     head.setAttribute('tabindex', '-1');
     head.focus({ preventScroll: true });
+    if (!push) { settle(here, place(), head); }
   }
 
-  // Chrome also moves the page itself after Back or Forward, just after the swap
-  // and not always to the right place, so go to the place once more.
-  function settle(step, y) {
-    window.setTimeout(function () { if (here === step) { scroll(y); } }, 60);
+  // Chrome also moves the page itself after Back or Forward, a little after the
+  // swap and not always to the right place. So go to the place again, twice, unless
+  // the visitor has done something or the focus has moved on from the heading.
+  function settle(step, y, head) {
+    var signs = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+    var busyHands = false;
+    function note() { busyHands = true; }
+    function again() { if (!busyHands && here === step && document.activeElement === head) { scroll(y); } }
+    signs.forEach(function (sign) { window.addEventListener(sign, note, { passive: true }); });
+    window.setTimeout(again, 60);
+    window.setTimeout(function () {
+      again();
+      signs.forEach(function (sign) { window.removeEventListener(sign, note); });
+    }, 240);
   }
 
   // The page's description and sharing details, which the share sheet reads.

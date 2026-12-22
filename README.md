@@ -42,7 +42,7 @@ Every page loads these in this order. Each one keeps to its own job. What one sc
 | `songs.js` | The catalogue: each film with songs, and each song with its title, file, length and scene note |
 | `view.js` | Helpers the others share: `data-if` (show or hide), `data-bind` (fill in text) and `data-act` (what a button does) |
 | `player.js` | The sound. Plays one song at a time, remembers the place, and tells its listeners when something changes. Never touches the page |
-| `pages.js` | Changes the page without stopping the music, but only while a song is playing or a form is half written. If that fails, the link works the ordinary way |
+| `pages.js` | Changes the page without stopping the music. Only while a song is playing, or while a form has something to keep: words left half written, or the answer to a request. If that fails, the link works the ordinary way |
 | `controls.js` | The song buttons, the bar at the bottom and the position sliders |
 | `scene.js` | A song, full screen |
 | `forms.js` | The two forms |

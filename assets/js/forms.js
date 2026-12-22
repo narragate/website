@@ -19,7 +19,7 @@
   var state = { sending: false, sent: false, failed: false, errs: {} };
   var visit = 0; // counts pages, so a check begun on one is not shown on the next
   // A message can still be on its way when the visitor looks at another page, so
-  // how it is going is kept for each form: 'sending' or 'failed'.
+  // how it is going is kept for each form: 'sending', 'sent' or 'failed'.
   var post = {};
 
   function paint() {
@@ -92,9 +92,10 @@
   });
 
   function focusSent() {
+    var from = visit;
     window.setTimeout(function () {
       var el = document.getElementById('sent');
-      if (!el) { return; }
+      if (!el || from !== visit) { return; }
       el.focus({ preventScroll: true });
       var panel = el.closest('.panel');
       if (panel) { panel.scrollIntoView({ block: 'nearest' }); }
@@ -199,8 +200,11 @@
     });
     drafts[form.getAttribute('data-form')] = written && !state.sent ? draft : null;
   }
-  // Loading a page afresh would lose the draft, so stay while there is one.
-  ng.pages.stayWhile(function () { return Object.keys(drafts).some(function (k) { return !!drafts[k]; }); });
+  // Loading a page afresh would lose the draft, or the news of a request they
+  // have sent, so stay while there is either.
+  ng.pages.stayWhile(function () {
+    return [drafts, post].some(function (held) { return Object.keys(held).some(function (k) { return !!held[k]; }); });
+  });
   function giveBack() {
     var form = document.querySelector('[data-form]');
     var draft = form && drafts[form.getAttribute('data-form')];
@@ -248,9 +252,8 @@
     var message = document.getElementById('message');
     if (message && !message.value && Object.prototype.hasOwnProperty.call(ABOUT, about)) { message.value = ABOUT[about]; }
     paint();
-    // Said once. The next visit starts a new request. The page has to be in its
-    // place first, or the message could end up off the screen.
-    if (going === 'sent') { post[which] = null; window.setTimeout(focusSent, 60); return; }
+    // Said once. The next visit starts a new request.
+    if (going === 'sent') { post[which] = null; focusSent(); return; }
     if (swapped) { challenge(swapped); }
   });
 })(window.Narragate = window.Narragate || {});
