@@ -30,11 +30,11 @@
   var trip = 0; // counts changes, so one that has been overtaken gives up
 
   // `at` is how far down to start, for Back and Forward. Without it, this is a
-  // new visit.
-  function go(url, at) {
+  // new visit. `plain` skips the effect, for when the browser has shown its own.
+  function go(url, at, plain) {
     var push = at === undefined;
     var ticket = ++trip;
-    var late = window.setTimeout(giveUp, 6000);
+    var late = window.setTimeout(giveUp, 20000);
     function giveUp() {
       if (ticket !== trip) { return; }
       trip++;
@@ -56,7 +56,7 @@
         // By now the address may already be the new one, so load that afresh.
         try { put(next, url, push, at); } catch (e) { window.location.replace(url.href); window.location.reload(); }
       };
-      if (!document.startViewTransition || view.calm()) { swap(); return; }
+      if (plain || !document.startViewTransition || view.calm()) { swap(); return; }
       // Another link pressed during the effect cuts it short. That is fine.
       document.startViewTransition(swap).ready.catch(function () { /* the page still changed */ });
     }).catch(function () {
@@ -141,7 +141,7 @@
   window.addEventListener('popstate', function (e) {
     var y = e.state && typeof e.state.y === 'number' ? e.state.y : undefined;
     if (address() !== shown) {
-      go(new URL(window.location.href), y !== undefined ? y : (spots[address()] || 0));
+      go(new URL(window.location.href), y !== undefined ? y : (spots[address()] || 0), e.hasUAVisualTransition);
       return;
     }
     // Back on the page that is showing. Drop any change still on its way.

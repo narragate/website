@@ -46,11 +46,11 @@ Every page loads these in this order. Each one keeps to its own job. What one sc
 | `controls.js` | The song buttons, the bar at the bottom and the position sliders |
 | `scene.js` | A song, full screen |
 | `forms.js` | The two forms |
-| `site.js` | The menu, and the posters that travel between pages. Loaded last, because it starts everything |
+| `start.js` | The menu, and the posters that travel between pages. Loaded last, because it starts everything |
 
 `loudness.json` holds how loud each song is, twice a second. The light in the scene follows it and the slider is drawn from it.
 
-A page that is swapped in by `pages.js` does not run its own scripts, so anything a page needs when it appears goes in an `onArrive` function.
+A page that is swapped in by `pages.js` does not run its own scripts, so anything a page needs when it appears goes in an `onArrive` function. Work to do before a page goes, such as keeping a half-written form, goes in `onLeave`.
 
 ## Changing a song
 

@@ -215,6 +215,7 @@
     pageTitle = document.title;
     linked = !e;
     scene.showModal();
+    document.documentElement.classList.add('scene-open');
     // After a tap or a click, focus the scene itself. From the keyboard, or from
     // a link that waits for Play, focus Play.
     (e && e.detail ? scene : part('.scene-play')).focus();
@@ -234,6 +235,7 @@
     if (!scene || !scene.open) { return; }
     document.title = pageTitle;
     scene.close();
+    document.documentElement.classList.remove('scene-open');
     scene.classList.remove('leaving');
     // Focus goes back to whatever opened the scene. A link from outside opened
     // it with nothing to go back to, so go to the song on the page.
@@ -286,14 +288,16 @@
 
   // ---------------------------------------------------------------- following along
   // Get the picture and the readings ready soon after a song starts, so they are
-  // there when the scene opens. The song's own file goes first.
+  // there when the scene opens. The song's own file goes first. Not for someone
+  // who has asked their browser to save data.
+  var thrifty = !!navigator.connection && navigator.connection.saveData;
   var ready = 0;
   var was = false;
   player.on('change', function () {
     // Never hide the controls from someone who now needs them.
     if (scene && scene.open && player.playing() !== was) { if (was) { still(); } else { stir(); } }
     was = player.playing();
-    if (!scene && player.playing() && !ready) { ready = window.setTimeout(build, 1200); }
+    if (!scene && !thrifty && player.playing() && !ready) { ready = window.setTimeout(build, 1200); }
     if (!player.song()) { shut(); }
     dress();
     light();
