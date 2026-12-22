@@ -73,7 +73,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
-    server = http.server.ThreadingHTTPServer(('localhost', 8000), functools.partial(Handler, directory=str(ROOT)))
+    try:
+        server = http.server.ThreadingHTTPServer(('localhost', 8000), functools.partial(Handler, directory=str(ROOT)))
+    except OSError:
+        raise SystemExit('Port 8000 is in use. Is the site already running in another window?')
     print('http://localhost:8000 (press Control-C to stop)')
     try:
         server.serve_forever()

@@ -71,7 +71,7 @@
   });
 
   // Close the menu as soon as a link in it is pressed, not when the page comes.
-  ng.pages.onDepart(function () { menu(false); });
+  document.addEventListener('click', function (e) { if (open && e.target.closest('#menu a')) { menu(false); } });
   ng.pages.onArrive(function () {
     menu(false);
     // ?teaser=ended shows what the teaser frame offers once the teaser ends.

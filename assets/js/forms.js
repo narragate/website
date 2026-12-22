@@ -132,7 +132,9 @@
       return res.json().then(function (out) { return !!out && out.ok === true && res.ok; }, function () { return res.ok; });
     }).then(function (ok) {
       window.clearTimeout(timer);
-      if (sentFrom !== visit) { return; }
+      if (ok) { drafts[payload.form] = null; }
+      // They have moved on. Only news of the same form belongs on this page.
+      if (sentFrom !== visit && !(ok && document.querySelector('[data-form="' + payload.form + '"]'))) { return; }
       if (ok) {
         state.sending = false;
         state.sent = true;
@@ -185,9 +187,18 @@
     var form = document.querySelector('[data-form]');
     if (!form) { return; }
     var draft = {};
-    fields(form).forEach(function (f) { draft[f.id] = f.type === 'checkbox' ? f.checked : f.value; });
-    drafts[form.getAttribute('data-form')] = state.sent || state.sending ? null : draft;
+    var written = false;
+    fields(form).forEach(function (f) {
+      var value = f.type === 'checkbox' ? f.checked : f.value;
+      // A message the link started, and nobody changed, is not the visitor's.
+      if (f.id === 'message' && Object.keys(ABOUT).some(function (k) { return ABOUT[k] === value; })) { value = ''; }
+      draft[f.id] = value;
+      written = written || !!value;
+    });
+    drafts[form.getAttribute('data-form')] = written && !state.sent ? draft : null;
   }
+  // Loading a page afresh would lose the draft, so stay while there is one.
+  ng.pages.stayWhile(function () { return Object.keys(drafts).some(function (k) { return !!drafts[k]; }); });
   function giveBack() {
     var form = document.querySelector('[data-form]');
     var draft = form && drafts[form.getAttribute('data-form')];

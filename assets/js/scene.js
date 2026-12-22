@@ -59,6 +59,9 @@
     scene.innerHTML = HTML;
     document.querySelector('.ng').appendChild(scene);
     scene.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    // Chrome closes a dialog itself on a second Escape, or on one before the
+    // visitor has touched the page, so tidy up however it closed.
+    scene.addEventListener('close', tidy);
     ['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(function (k) { scene.addEventListener(k, stir); });
     scene.addEventListener('keydown', keys);
     // controls.js reads the finger or mouse on the slider, so keep the slider's
@@ -232,15 +235,21 @@
     window.setTimeout(function () { if (scene.classList.contains('leaving')) { shut(); } }, 320);
   }
   function shut() {
-    if (!scene || !scene.open) { return; }
+    if (scene && scene.open) { scene.close(); tidy(); }
+  }
+  function tidy() {
+    var html = document.documentElement;
+    if (scene.open || !html.classList.contains('scene-open')) { return; }
+    html.classList.remove('scene-open');
     document.title = pageTitle;
-    scene.close();
-    document.documentElement.classList.remove('scene-open');
     scene.classList.remove('leaving');
     // Focus goes back to whatever opened the scene. A link from outside opened
     // it with nothing to go back to, so go to the song on the page.
     var row = linked && player.song() && document.querySelector('[data-track="' + player.song().id + '"]');
-    if (row) { row.focus({ preventScroll: true }); }
+    if (row) {
+      row.scrollIntoView({ block: 'center', behavior: 'instant' });
+      row.focus({ preventScroll: true });
+    }
     still();
     light();
   }

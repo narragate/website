@@ -23,10 +23,10 @@ The website for Narragate Entertainment LLC, an independent film company in West
 
 | Folder | Contents |
 | --- | --- |
-| `assets/css/` | `narragate.css` (the stylesheet) and `fonts.css` (the `@font-face` rules, including a stand-in shown while EB Garamond loads) |
+| `assets/css/` | `main.css` (the stylesheet) and `fonts.css` (the `@font-face` rules, including a stand-in shown while EB Garamond loads) |
 | `assets/js/` | The scripts, one job each. See "The scripts" below |
 | `assets/fonts/` | EB Garamond and Outfit as variable `.woff2` files, with their licenses |
-| `assets/img/` | The Narragate logos, the film artwork and posters, stills, share images and the film-grain texture. Posters, the hero, the teaser still and the portrait are `.webp`, each with a smaller size for phones. The `hero-` and `art-` pictures have no title on them. They sit behind a song when it fills the screen, and the *Nobody Owes Anybody* pair is also the large picture on Home and on that film's page, wide for computers and tall for phones. Each also comes as `.avif`, which newer browsers use because it is smaller, so replace both files together |
+| `assets/img/` | The Narragate logos, the film artwork and posters, stills, share images and the film-grain texture. Posters, the hero, the teaser still and the portrait are `.webp`, each with a smaller size for phones. The `hero-` and `art-` pictures have no title on them. They sit behind a song when it fills the screen, and the *Nobody Owes Anybody* pair is also the large picture on Home and on that film's page, wide for computers and tall for phones. Each also comes as `.avif`, which newer browsers use because it is smaller, so replace both files together. The wide *Nobody Owes Anybody* picture also comes 1200 pixels wide, and `main.css` holds a tiny blurred copy of each of that film's two pictures (look for `data:image/webp`), shown until the real one arrives |
 | `assets/audio/` | The sixteen songs, named `<film>-<nn>-<slug>.mp3` |
 | `assets/favicon/` | The favicon set: the gold mark on navy |
 | `tools/` | Small Python scripts for upkeep: `serve.py`, `stamp.py` and `loudness.py` |

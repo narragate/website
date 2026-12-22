@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/eb-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261222-2">
-<link rel="stylesheet" href="assets/css/narragate.css?v=20261222-2">
+<link rel="stylesheet" href="assets/css/main.css?v=20261222-2">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ng-lights')!=='1'){d.classList.add('first');sessionStorage.setItem('ng-lights','1');}}catch(e){d.classList.add('first');}})();</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="assets/js/songs.js?v=20261222-2" defer></script>
@@ -94,6 +94,7 @@
 </div>
 <div data-if="notSent">
 <form class="stk g16" data-form="investor" method="post" novalidate>
+<noscript><p class="meta">This form needs JavaScript. Please write to <a class="lk" href="mailto:howard.donnell@narragate.com">howard.donnell@narragate.com</a> instead.</p></noscript>
 <p class="meta mut">This packet is for <em>Nobody Owes Anybody</em>. To ask about <em>Duet</em> or <em>Aileen</em>, say so in the message.</p>
 <div class="fld">
 <label class="ui" for="fullname">Name</label>
@@ -135,12 +136,12 @@
 <div class="hp" aria-hidden="true"><label for="website-investor">Leave this empty</label><input id="website-investor" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div data-challenge class="cf-turnstile" data-sitekey="0x4AAAAAAFgMg8dvy9zgc3sj" data-theme="light"></div>
 <script>(function(){var el=document.querySelector('.cf-turnstile');if(el.clientWidth<300){el.setAttribute('data-size','compact');}})();</script>
-<noscript><p class="meta">This form needs JavaScript. Please write to <a class="lk" href="mailto:howard.donnell@narragate.com">howard.donnell@narragate.com</a> instead.</p></noscript>
 <button class="btn btn-ink block" type="submit" data-label="Send request">Send request</button>
 </form>
 </div>
 <div data-if="sent" hidden>
 <div class="stk g12" id="sent" tabindex="-1" role="status">
+<span class="vh">Request sent.</span>
 <p class="body">Howard will reply by email with the NDA. That is step 2 of 4.</p>
 </div>
 </div>
