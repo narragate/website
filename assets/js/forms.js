@@ -1,0 +1,203 @@
+/* The two forms: checking, sending, and saying how it went.
+   Submissions post to a Cloudflare Worker, which records them in KV and emails
+   the notification. The confirmation is shown only on a 2xx. */
+(function (ng) {
+  'use strict';
+
+  var view = ng.view;
+
+  // The Worker serves both forms and tells them apart by the `form` field.
+  var ENDPOINT = 'https://api.narragate.com/';
+  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  // The message a link starts, as in contact.html?about=table-read, so Howard's
+  // email shows the subject. The visitor sees the text and can change it.
+  var ABOUT = {
+    'table-read': 'Please let me know when the date and venue are set for the Nobody Owes Anybody table read.',
+    duet: 'I’m interested in Duet.'
+  };
+
+  var state = { sending: false, sent: false, failed: false, errs: {} };
+  // Counts pages, so an answer that arrives after the visitor has moved on is
+  // not shown on the next page's form.
+  var visit = 0;
+
+  function paint() {
+    view.show({
+      notSent: !state.sent,
+      sent: state.sent,
+      failed: !state.sent && state.failed,
+      errName: !!state.errs.name,
+      errEmail: !!state.errs.email,
+      errConsent: !!state.errs.consent
+    });
+    view.all('[data-invalid]').forEach(function (el) {
+      var bad = !!state.errs[el.getAttribute('data-invalid')];
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      // Only while the message shows: a hidden one would still be read out.
+      if (bad) { el.setAttribute('aria-describedby', 'err-' + el.id); } else { el.removeAttribute('aria-describedby'); }
+    });
+    view.all('[data-form] button[type="submit"]').forEach(function (btn) {
+      // Not `disabled`: that would drop keyboard focus while the form sends.
+      btn.setAttribute('aria-disabled', state.sending ? 'true' : 'false');
+      btn.textContent = state.sending ? 'Sending…' : (btn.getAttribute('data-label') || btn.textContent);
+    });
+  }
+
+  function checkSoon(key, bad) {
+    var from = visit;
+    window.setTimeout(function () {
+      if (state.sent || from !== visit) { return; }
+      state.errs[key] = bad;
+      paint();
+    }, 180);
+  }
+  // Browsers scroll to a text box's cursor, not to the whole box, which can
+  // leave most of it behind the bars. Bring all of it into view.
+  document.addEventListener('focusin', function (e) {
+    var el = e.target;
+    if (el.tagName !== 'TEXTAREA') { return; }
+    window.setTimeout(function () { if (document.activeElement === el) { el.scrollIntoView({ block: 'nearest' }); } }, 0);
+  });
+  document.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) { return; }
+    var kind = el.getAttribute('data-blur');
+    if (kind === 'name') { checkSoon('name', !el.value.trim()); }
+    if (kind === 'email') { checkSoon('email', !EMAIL_RE.test(el.value.trim())); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.name === 'consent' && e.target.checked && state.errs.consent) { checkSoon('consent', false); }
+  });
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.hasAttribute('data-form')) { return; }
+    e.preventDefault();
+    if (state.sending || state.sent) { return; }
+    var f = form.elements;
+    var next = {
+      name: !f.fullname.value.trim(),
+      email: !EMAIL_RE.test(f.email.value.trim()),
+      consent: f.consent ? !f.consent.checked : false
+    };
+    if (next.name || next.email || next.consent) {
+      state.errs = next;
+      state.failed = false;
+      paint();
+      view.focusSoon(next.name ? 'fullname' : (next.email ? 'email' : 'consent'));
+      return;
+    }
+    send(form, f);
+  });
+
+  function focusSent() {
+    window.setTimeout(function () {
+      var el = document.getElementById('sent');
+      if (!el) { return; }
+      el.focus({ preventScroll: true });
+      var panel = el.closest('.panel');
+      if (panel) { panel.scrollIntoView({ block: 'nearest' }); }
+    }, 60);
+  }
+
+  function send(form, f) {
+    var payload = {
+      form: form.getAttribute('data-form') || 'contact',
+      fullname: f.fullname.value.trim(),
+      email: f.email.value.trim(),
+      consent: f.consent ? !!f.consent.checked : true,
+      website: f.website ? f.website.value : '',
+      token: tokenFor(form)
+    };
+    ['org', 'role', 'message'].forEach(function (k) {
+      if (f[k]) { payload[k] = f[k].value.trim(); }
+    });
+
+    state.sending = true;
+    state.failed = false;
+    state.errs = {};
+    paint();
+    var sentFrom = visit;
+
+    // Give up after 30 seconds rather than leave the button on "Sending…".
+    var stopper = window.AbortController ? new window.AbortController() : null;
+    var timer = window.setTimeout(function () { if (stopper) { stopper.abort(); } }, 30000);
+
+    window.fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: stopper ? stopper.signal : undefined
+    }).then(function (res) {
+      return res.json().then(function (out) { return !!out && out.ok === true && res.ok; }, function () { return res.ok; });
+    }).then(function (ok) {
+      window.clearTimeout(timer);
+      if (sentFrom !== visit) { return; }
+      if (ok) {
+        state.sending = false;
+        state.sent = true;
+        paint();
+        focusSent();
+      } else {
+        fail(form);
+      }
+    }).catch(function () {
+      window.clearTimeout(timer);
+      if (sentFrom === visit) { fail(form); }
+    });
+  }
+
+  function fail(form) {
+    state.sending = false;
+    state.failed = true;
+    paint();
+    resetChallenge(form);
+    window.setTimeout(function () {
+      var el = form.querySelector('[data-if="failed"] .err');
+      if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'nearest' }); }
+    }, 60);
+  }
+
+  // Turnstile renders into [data-challenge] and writes its token into a
+  // hidden input named cf-turnstile-response. A token is single-use, so a
+  // failed attempt must reset the widget before the visitor retries.
+  function tokenFor(form) {
+    var el = form.querySelector('[name="cf-turnstile-response"]');
+    return el ? el.value : '';
+  }
+
+  function resetChallenge(form) {
+    var box = form.querySelector('[data-challenge]');
+    if (box && window.turnstile && window.turnstile.reset) {
+      try { window.turnstile.reset(box); } catch (e) { /* widget not ready */ }
+    }
+  }
+
+  // The human check sets itself up when a page loads. On a page that was swapped
+  // in, it has to be asked.
+  function challenge(swapped) {
+    var box = document.querySelector('[data-challenge]');
+    var src = swapped.querySelector('script[src*="turnstile"]');
+    if (!box || !src) { return; }
+    var size = box.clientWidth < 300 ? 'compact' : 'normal';
+    box.setAttribute('data-size', size);
+    if (window.turnstile && window.turnstile.render) {
+      try { window.turnstile.render(box, { sitekey: box.getAttribute('data-sitekey'), theme: box.getAttribute('data-theme'), size: size }); } catch (e) { /* the form explains a failed check */ }
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = src.getAttribute('src');
+    script.async = true;
+    document.head.appendChild(script);
+  }
+
+  ng.pages.onArrive(function (swapped) {
+    visit++;
+    // ?form=sent and ?form=failure show states that need a live server.
+    state = { sending: false, sent: view.param('form') === 'sent', failed: view.param('form') === 'failure', errs: {} };
+    var about = view.param('about');
+    var message = document.getElementById('message');
+    if (message && !message.value && Object.prototype.hasOwnProperty.call(ABOUT, about)) { message.value = ABOUT[about]; }
+    paint();
+    if (swapped) { challenge(swapped); }
+  });
+})(window.Narragate = window.Narragate || {});
